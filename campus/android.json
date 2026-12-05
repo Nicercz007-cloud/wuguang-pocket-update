@@ -1,8 +1,8 @@
 {
-  "versionCode": 4,
-  "versionName": "v0.0.4",
-  "apk": "pocket-0.0.4.apk",
-  "notes": "新增校内网站分组目录，支持应用内浏览；状态页移除课程卡，待办置顶。",
+  "versionCode": 5,
+  "versionName": "v0.0.5",
+  "apk": "pocket-0.0.5.apk",
+  "notes": "新增本地网站收藏；更新目录、状态页和课表的视觉层次与按压反馈。",
   "size": 3625829,
-  "sha256": "2d666cc7c71faefdba50f3ed3f9e111f2287b6570c2e62b5746df811c1c52514"
+  "sha256": "d304beddd832356c8b6cd7d0e6a3d744418552fa7fcd0394b1a4804c7cde7c9f"
 }

@@ -1,8 +1,8 @@
 {
-  "versionCode": 2,
-  "versionName": "v0.0.2",
-  "apk": "pocket-0.0.2.apk",
-  "notes": "恢复原版布局，在我的校园服务增加本科生院、研究生院。",
+  "versionCode": 3,
+  "versionName": "v0.0.3",
+  "apk": "pocket-0.0.3.apk",
+  "notes": "校园服务名称支持换行，精简个人页与状态页，课表支持单日查看。",
   "size": 3576552,
-  "sha256": "4d05351bb84dc088cc902840b5d72996d3dc7bd2d5c80619924b9c38ae3761e1"
+  "sha256": "fe7552fadc6458bf63eec1dfeb4f3fcfe780d2bc67ff9ac7f349cd27fecc7e6a"
 }

@@ -1,0 +1,133 @@
+<view class="page" style="{{themeStyle}}">
+    <view class="layer">
+        <view class="block">
+            <text class="block-label">要做什么</text>
+            <input
+                class="title-input"
+                placeholder="比如：晨读、背单词、练字"
+                placeholder-class="ph"
+                value="{{title}}"
+                maxlength="24"
+                bindinput="onTitleInput"
+            />
+        </view>
+
+        <view class="block">
+            <text class="block-label">属于哪一类</text>
+            <view class="chip-row">
+                <view
+                    class="chip {{category === item.key ? 'is-on' : ''}}"
+                    wx:for="{{categories}}"
+                    wx:key="key"
+                    data-key="{{item.key}}"
+                    bindtap="onCategoryTap"
+                 hover-class="press" hover-stay-time="80">{{item.name}}</view>
+            </view>
+        </view>
+
+        <view class="block">
+            <text class="block-label">什么时候</text>
+            <view class="chip-row">
+                <view
+                    class="chip {{repeat === item.key ? 'is-on' : ''}}"
+                    wx:for="{{repeatOptions}}"
+                    wx:key="key"
+                    data-key="{{item.key}}"
+                    bindtap="onRepeatTap"
+                 hover-class="press" hover-stay-time="80">{{item.label}}</view>
+            </view>
+
+            <!-- 每周几 -->
+            <view class="sub" wx:if="{{repeat === 'weekly'}}">
+                <view class="day-row">
+                    <view
+                        class="day-chip {{item.on ? 'is-on' : ''}}"
+                        wx:for="{{weekdayOptions}}"
+                        wx:key="value"
+                        data-value="{{item.value}}"
+                        bindtap="onWeekdayTap"
+                     hover-class="press" hover-stay-time="80">{{item.label}}</view>
+                </view>
+            </view>
+
+            <!-- 仅一次 -->
+            <view class="line" wx:if="{{repeat === 'once'}}">
+                <text class="line-label">日期</text>
+                <picker mode="date" value="{{date}}" bindchange="onDateChange">
+                    <view class="time-box">{{date}}</view>
+                </picker>
+            </view>
+
+            <!-- 每隔一段 -->
+            <block wx:if="{{repeat === 'interval'}}">
+                <view class="line">
+                    <text class="line-label">每隔</text>
+                    <view class="chip-row small">
+                        <view
+                            class="chip {{everyMinutes === item.value ? 'is-on' : ''}}"
+                            wx:for="{{intervalOptions}}"
+                            wx:key="value"
+                            data-value="{{item.value}}"
+                            bindtap="onIntervalTap"
+                         hover-class="press" hover-stay-time="80">{{item.label}}</view>
+                    </view>
+                </view>
+                <view class="line">
+                    <text class="line-label">有效时段</text>
+                    <view class="time-pair">
+                        <picker mode="time" value="{{windowStart}}" bindchange="onWindowStartChange">
+                            <view class="time-box">{{windowStart}}</view>
+                        </picker>
+                        <text class="dash">–</text>
+                        <picker mode="time" value="{{windowEnd}}" bindchange="onWindowEndChange">
+                            <view class="time-box">{{windowEnd}}</view>
+                        </picker>
+                    </view>
+                </view>
+                <text class="hint">这个时段里每过一段时间就重置一次，点一次记一次，不打勾也不会消失。</text>
+            </block>
+
+            <!-- 普通时间段 -->
+            <block wx:if="{{repeat !== 'interval'}}">
+                <view class="line" wx:if="{{hasTime}}">
+                    <text class="line-label">时间段</text>
+                    <view class="time-pair">
+                        <picker mode="time" value="{{start}}" bindchange="onStartChange">
+                            <view class="time-box">{{start}}</view>
+                        </picker>
+                        <text class="dash">–</text>
+                        <picker mode="time" value="{{end}}" bindchange="onEndChange">
+                            <view class="time-box">{{end}}</view>
+                        </picker>
+                    </view>
+                </view>
+                <view class="line" wx:else>
+                    <text class="line-label">时间段</text>
+                    <text class="line-value">不设时间，随时都行</text>
+                </view>
+                <view class="text-btn" bindtap="onToggleTime" hover-class="press" hover-stay-time="80">{{hasTime ? '不设具体时间' : '设置具体时间'}}</view>
+            </block>
+        </view>
+
+        <view class="block">
+            <text class="block-label">备注（可选）</text>
+            <textarea
+                class="note-input"
+                placeholder="想说的话、注意的地方"
+                placeholder-class="ph"
+                value="{{note}}"
+                maxlength="120"
+                bindinput="onNoteInput"
+                auto-height
+            />
+        </view>
+
+        <view class="danger" wx:if="{{mode === 'edit'}}" bindtap="onDelete" hover-class="press" hover-stay-time="80">删掉这件小事</view>
+
+        <view class="bottom-space"></view>
+    </view>
+
+    <view class="foot-bar">
+        <view class="btn-primary {{saving ? 'is-off' : ''}}" bindtap="onSave" hover-class="press" hover-stay-time="80">{{mode === 'edit' ? '保存修改' : '加进今天'}}</view>
+    </view>
+</view>

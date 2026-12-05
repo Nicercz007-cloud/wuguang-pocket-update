@@ -1,0 +1,123 @@
+<view class="page" style="{{themeStyle}}">
+    <image wx:if="{{bgImage}}" class="bg-photo" src="{{bgImage}}" mode="aspectFill"></image>
+    <view wx:if="{{bgImage}}" class="bg-wash"></view>
+
+    <view class="nav" style="padding-top:{{statusBarHeight}}px">
+        <view class="nav-inner">
+            <text class="nav-title">计划</text>
+        </view>
+    </view>
+
+    <view class="layer">
+        <!-- 阶段专属计划入口 -->
+        <view class="stage-bar card" wx:if="{{hasStage}}" bindtap="onOpenStagePlan" hover-class="press" hover-stay-time="80">
+            <view class="sb-badge">{{stageInitial}}</view>
+            <view class="sb-body">
+                <text class="sb-title">{{stageName}} · 专属计划</text>
+                <text class="sb-focus">{{stageFocus}}</text>
+            </view>
+            <text class="sb-arrow">›</text>
+        </view>
+
+        <!-- 月历 -->
+        <view class="cal card">
+            <view class="cal-head">
+                <view class="cal-nav" bindtap="onPrevMonth" hover-class="press">‹</view>
+                <text class="cal-title">{{monthLabel}}</text>
+                <view class="cal-nav" bindtap="onNextMonth" hover-class="press">›</view>
+            </view>
+
+            <view class="cal-week">
+                <text class="cal-week-item" wx:for="{{weekdayHead}}" wx:key="*this">{{item}}</text>
+            </view>
+
+            <view class="cal-grid">
+                <view
+                    class="cal-cell {{item.inMonth ? '' : 'is-out'}} {{item.isToday ? 'is-today' : ''}} {{item.isSelected ? 'is-on' : ''}}"
+                    wx:for="{{cells}}"
+                    wx:key="key"
+                    data-key="{{item.key}}"
+                    bindtap="onPickCell"
+                    hover-class="press"
+                    hover-stay-time="80"
+                >
+                    <text class="cal-day">{{item.day}}</text>
+                    <view class="cal-bar">
+                        <view class="cal-bar-fill" style="width:{{item.bar}}%"></view>
+                    </view>
+                </view>
+            </view>
+
+            <view class="cal-foot">
+                <text class="cal-back" bindtap="onBackToday" hover-class="press">回今天</text>
+            </view>
+        </view>
+
+        <!-- 目标概览 -->
+        <view class="goal card" bindtap="onOpenGoal" hover-class="press" hover-stay-time="80">
+            <view class="goal-head">
+                <text class="goal-title">这段时间</text>
+                <text class="goal-more">目标 ›</text>
+            </view>
+            <view class="goal-nums">
+                <view class="goal-num-item">
+                    <text class="goal-num">{{weekStat.activeDays}}</text>
+                    <text class="goal-num-label">这周打卡天</text>
+                </view>
+                <view class="goal-num-item">
+                    <text class="goal-num">{{weekStat.doneCount}}</text>
+                    <text class="goal-num-label">这周完成</text>
+                </view>
+                <view class="goal-num-item">
+                    <text class="goal-num">{{monthStat.activeDays}}</text>
+                    <text class="goal-num-label">本月打卡天</text>
+                </view>
+            </view>
+            <view class="goal-track">
+                <view class="goal-fill" style="width:{{weekStat.pct}}%"></view>
+            </view>
+            <text class="goal-foot">这周完成率 {{weekStat.pct}}% · 本月 {{monthStat.pct}}%</text>
+        </view>
+
+        <view class="goal-strip" wx:if="{{goals.length}}">
+            <view class="goal-chip" wx:for="{{goals}}" wx:key="id" bindtap="onOpenGoal" hover-class="press" hover-stay-time="80">
+                <text class="goal-chip-text">{{item.title}}</text>
+                <text class="goal-chip-days">{{item.daysText}}</text>
+            </view>
+        </view>
+
+        <!-- 选中那天 -->
+        <view class="day">
+            <view class="day-head">
+                <view>
+                    <text class="day-title">{{selectedTitle}}</text>
+                    <text class="day-sub">{{selectedSub}}</text>
+                </view>
+                <text class="day-stat" wx:if="{{dayTotal > 0}}">{{dayDone}}/{{dayTotal}}</text>
+            </view>
+
+            <view class="day-list" wx:if="{{dayList.length}}">
+                <view
+                    class="day-row {{item.status}}"
+                    wx:for="{{dayList}}"
+                    wx:key="id"
+                    data-id="{{item.id}}"
+                    bindtap="onOpenTask"
+                    hover-class="press"
+                    hover-stay-time="80"
+                >
+                    <view class="day-dot" style="background:{{item.color}}"></view>
+                    <view class="day-row-body">
+                        <text class="day-row-title">{{item.title}}</text>
+                        <text class="day-row-time">{{item.timeText}}</text>
+                    </view>
+                    <text class="day-row-status {{item.status}}" style="color:{{item.done ? '' : item.color}}">{{item.statusText}}</text>
+                </view>
+            </view>
+            <view class="day-empty" wx:else>这天还没有安排</view>
+
+            <view class="day-add" bindtap="onAddForDay" hover-class="press" hover-stay-time="80">+ 在这一天加一件事</view>
+        </view>
+
+    </view>
+</view>

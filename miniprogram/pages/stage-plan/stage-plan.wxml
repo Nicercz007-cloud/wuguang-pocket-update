@@ -1,0 +1,155 @@
+<view class="page" style="{{themeStyle}}">
+    <view class="layer">
+        <!-- 当前身份 -->
+        <view class="hero">
+            <view class="hero-top">
+                <view class="hero-badge">{{stageInitial}}</view>
+                <view class="hero-text">
+                    <view class="hero-name-row">
+                        <text class="hero-name">{{stageName}}</text>
+                        <text class="hero-tag" wx:if="{{stageTag}}">{{stageTag}}</text>
+                    </view>
+                    <text class="hero-intro">{{stageIntro}}</text>
+                </view>
+            </view>
+
+            <view class="hero-focus" wx:if="{{hasStage}}">
+                <text class="hero-focus-label">这个阶段先盯住</text>
+                <text class="hero-focus-text">{{focus}}</text>
+            </view>
+
+            <view class="outline" wx:if="{{outline.length}}">
+                <view class="outline-item" wx:for="{{outline}}" wx:key="*this">{{item}}</view>
+            </view>
+
+            <view class="hero-switch">
+                <view
+                    class="switch-chip {{item.key === stageKey ? 'is-on' : ''}}"
+                    wx:for="{{stages}}"
+                    wx:key="key"
+                    data-key="{{item.key}}"
+                    bindtap="onPickStage"
+                 hover-class="press" hover-stay-time="80">{{item.name}}</view>
+            </view>
+        </view>
+
+        <block wx:if="{{hasStage}}">
+            <!-- 教务导入（大学及以上） -->
+            <view class="import-card" wx:if="{{isCollege}}" bindtap="onOpenImport" hover-class="press" hover-stay-time="80">
+                <view class="ic-badge">课</view>
+                <view class="ic-body">
+                    <text class="ic-title">从教务导入这学期的课表</text>
+                    <text class="ic-desc">在教务系统把课表复制过来，自动认成周一到周日的课，带教室和周次</text>
+                </view>
+                <text class="ic-arrow">›</text>
+            </view>
+
+            <!-- 日程模板 -->
+            <view class="group">
+                <view class="sec-head">
+                    <text class="sec-title">这个阶段的几套日程</text>
+                    <text class="sec-extra">点开看清单</text>
+                </view>
+
+                <view class="tpl" wx:for="{{templates}}" wx:key="key" wx:for-item="tpl">
+                    <view class="tpl-head" data-key="{{tpl.key}}" bindtap="onToggleTemplate" hover-class="press" hover-stay-time="80">
+                        <view class="tpl-title-row">
+                            <text class="tpl-name">{{tpl.name}}</text>
+                            <text class="tpl-when">{{tpl.when}}</text>
+                        </view>
+                        <text class="tpl-arrow {{tpl.open ? 'is-open' : ''}}">›</text>
+                    </view>
+                    <text class="tpl-desc">{{tpl.desc}} · 共 {{tpl.count}} 件</text>
+
+                    <block wx:if="{{tpl.open}}">
+                        <view class="tpl-item" wx:for="{{tpl.items}}" wx:key="title" wx:for-item="it">
+                            <view class="tpl-item-dot" style="background:{{it.color}}"></view>
+                            <text class="tpl-item-title">{{it.title}}</text>
+                            <text class="tpl-item-time">{{it.timeText}}</text>
+                        </view>
+
+                        <view class="tpl-actions">
+                            <view class="tpl-btn is-main" data-key="{{tpl.key}}" data-mode="append" bindtap="onApplyTemplate" hover-class="press" hover-stay-time="80">
+                                追加到我的安排
+                            </view>
+                            <view class="tpl-btn" data-key="{{tpl.key}}" data-mode="replace" bindtap="onApplyTemplate" hover-class="press" hover-stay-time="80">
+                                清空重排
+                            </view>
+                        </view>
+                    </block>
+                </view>
+
+                <text class="group-hint">现在一共有 {{taskCount}} 件事。追加只补没有的，重排会先清掉模板加的那些。</text>
+            </view>
+
+            <!-- 本周目标建议 -->
+            <view class="group" wx:if="{{weekGoals.length}}">
+                <view class="sec-head">
+                    <text class="sec-title">建议加的本周目标</text>
+                    <text class="sec-extra" bindtap="onOpenGoal">看目标 ›</text>
+                </view>
+                <view class="goal-item" wx:for="{{weekGoals}}" wx:key="title">
+                    <view class="goal-body">
+                        <view class="goal-title-row">
+                            <text class="goal-title">{{item.title}}</text>
+                            <text class="goal-cat" style="color:{{item.color}};background:{{item.soft}}">{{item.catName}}</text>
+                        </view>
+                        <text class="goal-tag">{{item.tag}}</text>
+                    </view>
+                    <text
+                        class="goal-add {{item.added ? 'is-added' : ''}}"
+                        data-index="{{item.index}}"
+                        bindtap="onAddWeekGoal"
+                    >{{item.added ? '已有' : '添加'}}</text>
+                </view>
+            </view>
+
+            <!-- 长期目标建议 -->
+            <view class="group" wx:if="{{longGoals.length}}">
+                <view class="sec-head">
+                    <text class="sec-title">建议加的长期目标</text>
+                    <text class="sec-extra">会一起带上节点</text>
+                </view>
+                <view class="goal-item" wx:for="{{longGoals}}" wx:key="title">
+                    <view class="goal-body">
+                        <view class="goal-title-row">
+                            <text class="goal-title">{{item.title}}</text>
+                            <text class="goal-cat" style="color:{{item.color}};background:{{item.soft}}">{{item.catName}}</text>
+                        </view>
+                        <text class="goal-tag">{{item.tag}} · {{item.msCount}} 个节点</text>
+                    </view>
+                    <text
+                        class="goal-add {{item.added ? 'is-added' : ''}}"
+                        data-index="{{item.index}}"
+                        bindtap="onAddLongGoal"
+                    >{{item.added ? '已有' : '添加'}}</text>
+                </view>
+            </view>
+
+            <!-- 提示 -->
+            <view class="group" wx:if="{{tips.length}}">
+                <view class="sec-head">
+                    <text class="sec-title">这个阶段最容易栽的地方</text>
+                </view>
+                <view class="tip" wx:for="{{tips}}" wx:key="*this">
+                    <text class="tip-dot">·</text>
+                    <text class="tip-text">{{item}}</text>
+                </view>
+            </view>
+        </block>
+
+        <!-- 快捷入口 -->
+        <view class="shortcut">
+            <view class="sc-item" bindtap="onOpenSettings" hover-class="press" hover-stay-time="80">
+                <text class="sc-title">专属设置</text>
+                <text class="sc-desc">上学时间、睡觉时间这些</text>
+            </view>
+            <view class="sc-item" bindtap="onOpenCountdown" hover-class="press" hover-stay-time="80">
+                <text class="sc-title">倒计时</text>
+                <text class="sc-desc">离那天还有多久</text>
+            </view>
+        </view>
+
+        <view class="foot-note">换了身份，这里的内容整套跟着换</view>
+    </view>
+</view>

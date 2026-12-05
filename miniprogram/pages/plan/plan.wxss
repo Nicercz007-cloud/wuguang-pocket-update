@@ -1,0 +1,471 @@
+.layer {
+    padding: 16rpx 32rpx 0;
+}
+
+/* ---------- 阶段专属计划入口 ---------- */
+
+.stage-bar {
+    display: flex;
+    align-items: center;
+    gap: 18rpx;
+    padding: 20rpx 22rpx;
+    margin-bottom: 18rpx;
+    background: var(--accent-soft);
+}
+
+.sb-badge {
+    width: 56rpx;
+    height: 56rpx;
+    border-radius: 18rpx;
+    background: var(--accent);
+    color: #FFFFFF;
+    font-size: 24rpx;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+}
+
+.sb-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.sb-title {
+    font-size: 24rpx;
+    font-weight: 700;
+    color: var(--accent);
+    display: block;
+}
+
+.sb-focus {
+    font-size: 19rpx;
+    color: var(--ink2);
+    line-height: 1.5;
+    display: block;
+    margin-top: 5rpx;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.sb-arrow {
+    font-size: 30rpx;
+    color: var(--accent);
+    flex: none;
+    opacity: 0.75;
+}
+
+/* ---------- 月历 ---------- */
+
+.cal {
+    padding: 26rpx 22rpx 18rpx;
+}
+
+.cal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 12rpx 20rpx;
+}
+
+.cal-nav {
+    width: 56rpx;
+    height: 56rpx;
+    border-radius: 50%;
+    background: var(--track);
+    color: var(--ink2);
+    font-size: 30rpx;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-bottom: 4rpx;
+}
+
+.cal-title {
+    font-size: 28rpx;
+    font-weight: 600;
+    color: var(--ink);
+    letter-spacing: 1rpx;
+}
+
+.cal-week {
+    display: flex;
+    padding-bottom: 10rpx;
+}
+
+.cal-week-item {
+    flex: 1;
+    text-align: center;
+    font-size: 20rpx;
+    color: var(--ink3);
+}
+
+.cal-grid {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.cal-cell {
+    width: 14.285%;
+    height: 88rpx;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8rpx;
+    border-radius: 18rpx;
+    position: relative;
+}
+
+.cal-day {
+    font-size: 26rpx;
+    color: var(--ink2);
+    font-weight: 500;
+}
+
+.cal-cell.is-out .cal-day {
+    color: var(--ink3);
+    opacity: 0.42;
+}
+
+.cal-bar {
+    width: 26rpx;
+    height: 5rpx;
+    border-radius: 999rpx;
+    background: var(--track);
+    overflow: hidden;
+}
+
+.cal-bar-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 999rpx;
+}
+
+.cal-cell.is-today .cal-day {
+    color: var(--accent);
+    font-weight: 700;
+}
+
+.cal-cell.is-today::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 16rpx;
+    width: 60rpx;
+    height: 60rpx;
+    margin-left: -30rpx;
+    border: 2rpx solid var(--accent);
+    border-radius: 50%;
+    box-sizing: border-box;
+    opacity: 0.5;
+}
+
+.cal-cell.is-on {
+    background: var(--accent-soft);
+}
+
+.cal-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16rpx 12rpx 4rpx;
+}
+
+.cal-hint {
+    font-size: 19rpx;
+    color: var(--ink3);
+}
+
+.cal-back {
+    font-size: 21rpx;
+    color: var(--accent);
+}
+
+/* ---------- 目标 ---------- */
+
+.goal {
+    margin-top: 22rpx;
+    padding: 26rpx 28rpx 24rpx;
+}
+
+.goal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.goal-title {
+    font-size: 24rpx;
+    font-weight: 600;
+    color: var(--ink2);
+}
+
+.goal-more {
+    font-size: 21rpx;
+    color: var(--accent);
+}
+
+.goal-nums {
+    display: flex;
+    margin-top: 22rpx;
+}
+
+.goal-num-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6rpx;
+}
+
+.goal-num {
+    font-size: 38rpx;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1;
+}
+
+.goal-num-label {
+    font-size: 19rpx;
+    color: var(--ink3);
+}
+
+.goal-track {
+    height: 8rpx;
+    border-radius: 999rpx;
+    background: var(--track);
+    overflow: hidden;
+    margin-top: 22rpx;
+}
+
+.goal-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 999rpx;
+    transition: width 0.3s ease;
+}
+
+.goal-foot {
+    display: block;
+    font-size: 19rpx;
+    color: var(--ink3);
+    margin-top: 12rpx;
+}
+
+.goal-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12rpx;
+    margin-top: 16rpx;
+}
+
+.goal-chip {
+    padding: 12rpx 22rpx;
+    border-radius: 999rpx;
+    background: var(--card);
+    border: 1rpx solid var(--line);
+    display: flex;
+    align-items: center;
+    gap: 12rpx;
+}
+
+.goal-chip-text {
+    font-size: 21rpx;
+    color: var(--ink2);
+}
+
+.goal-chip-days {
+    font-size: 19rpx;
+    color: #7E63E8;
+    font-weight: 600;
+}
+
+/* ---------- 那一天 ---------- */
+
+.day {
+    margin-top: 34rpx;
+}
+
+.day-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding: 0 6rpx 16rpx;
+}
+
+.day-title {
+    font-size: 30rpx;
+    font-weight: 700;
+    color: var(--ink);
+}
+
+.day-sub {
+    font-size: 21rpx;
+    color: var(--ink3);
+    margin-left: 14rpx;
+}
+
+.day-stat {
+    font-size: 24rpx;
+    font-weight: 600;
+    color: var(--accent);
+}
+
+.day-list {
+    background: var(--card);
+    border-radius: 26rpx;
+    padding: 6rpx 26rpx;
+    box-shadow: var(--shadow);
+    border: 1rpx solid var(--line);
+}
+
+.day-row {
+    display: flex;
+    align-items: center;
+    gap: 16rpx;
+    padding: 22rpx 0;
+    border-bottom: 1rpx solid var(--line);
+}
+
+.day-row:last-child {
+    border-bottom: none;
+}
+
+.day-dot {
+    width: 10rpx;
+    height: 10rpx;
+    border-radius: 50%;
+    flex: none;
+}
+
+.day-row-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.day-row-title {
+    font-size: 26rpx;
+    color: var(--ink);
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.day-row-time {
+    font-size: 20rpx;
+    color: var(--ink3);
+    margin-top: 6rpx;
+    display: block;
+}
+
+.day-row-status {
+    font-size: 20rpx;
+    color: var(--ink3);
+    flex: none;
+}
+
+.day-row.done .day-row-title {
+    color: var(--ink3);
+    text-decoration: line-through;
+}
+
+.day-row.missed .day-row-title {
+    color: var(--ink3);
+}
+
+.day-empty {
+    background: var(--card);
+    border-radius: 26rpx;
+    padding: 44rpx 0;
+    text-align: center;
+    font-size: 23rpx;
+    color: var(--ink3);
+    box-shadow: var(--shadow);
+    border: 1rpx solid var(--line);
+}
+
+.day-add {
+    margin-top: 14rpx;
+    height: 88rpx;
+    border-radius: 24rpx;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 25rpx;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ---------- 模板 ---------- */
+
+.foot-note {
+    text-align: center;
+    font-size: 20rpx;
+    color: var(--ink3);
+    padding: 40rpx 0 10rpx;
+    opacity: 0.75;
+}
+
+/* ============ 动效 ============ */
+
+/* 日历小条和目标进度条从左长出来 */
+.cal-bar-fill,
+.goal-fill {
+    transform-origin: left center;
+    animation: growX 0.7s cubic-bezier(0.22, 0.68, 0.36, 1) backwards;
+}
+
+/* 选中的那天弹一下 */
+@keyframes cellPop {
+    0% {
+        transform: scale(0.9);
+    }
+    58% {
+        transform: scale(1.07);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+.cal-cell.is-on {
+    animation: cellPop 0.3s cubic-bezier(0.2, 1.5, 0.5, 1);
+}
+
+/* 那天的清单逐条出现 */
+@keyframes rowIn {
+    from {
+        opacity: 0;
+        transform: translateX(-10rpx);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.day-row {
+    animation: rowIn 0.34s cubic-bezier(0.22, 0.68, 0.36, 1) backwards;
+}
+
+.day-row:nth-child(1) { animation-delay: 0.03s; }
+.day-row:nth-child(2) { animation-delay: 0.07s; }
+.day-row:nth-child(3) { animation-delay: 0.11s; }
+.day-row:nth-child(4) { animation-delay: 0.15s; }
+.day-row:nth-child(5) { animation-delay: 0.19s; }
+.day-row:nth-child(6) { animation-delay: 0.23s; }
+.day-row:nth-child(7) { animation-delay: 0.27s; }
+.day-row:nth-child(8) { animation-delay: 0.31s; }
+
+/* 目标小卡依次浮上来 */
+.goal-chip {
+    animation: rise 0.38s cubic-bezier(0.22, 0.68, 0.36, 1) backwards;
+}
+
+.goal-chip:nth-child(2) { animation-delay: 0.05s; }
+.goal-chip:nth-child(3) { animation-delay: 0.1s; }
+.goal-chip:nth-child(4) { animation-delay: 0.15s; }
+.goal-chip:nth-child(5) { animation-delay: 0.2s; }

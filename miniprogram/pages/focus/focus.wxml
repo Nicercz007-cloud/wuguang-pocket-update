@@ -1,0 +1,60 @@
+<view class="page" style="{{themeStyle}}">
+    <view class="layer">
+        <view class="head">
+            <text class="head-title">专注</text>
+            <text class="head-hint">一段一段来，别一口气干到没电。</text>
+        </view>
+
+        <!-- 计时 -->
+        <view class="dial card">
+            <text class="dial-clock">{{clock}}</text>
+            <text class="dial-tip">{{tip}}</text>
+            <view class="dial-track">
+                <view class="dial-fill" style="width:{{pct}}%;background:{{accentColor}}"></view>
+            </view>
+            <view class="dial-big">{{minutes}} 分钟</view>
+        </view>
+
+        <!-- 时长 -->
+        <view class="chips">
+            <view
+                class="chip {{minutes === item && phase === 'idle' ? 'is-on' : ''}}"
+                wx:for="{{presets}}"
+                wx:key="*this"
+                data-value="{{item}}"
+                bindtap="onPickMinutes"
+             hover-class="press" hover-stay-time="80">{{item}} 分钟</view>
+        </view>
+
+        <!-- 操作 -->
+        <view class="actions">
+            <view class="btn-primary act-main" bindtap="onToggle" hover-class="press" hover-stay-time="80">
+                {{phase === 'done' ? '再来一个' : running ? '暂停一下' : phase === 'paused' ? '继续' : '开始专注'}}
+            </view>
+            <view class="act-ghost" wx:if="{{phase !== 'idle' && phase !== 'done'}}" bindtap="onGiveUp" hover-class="press" hover-stay-time="80">算了</view>
+        </view>
+
+        <!-- 今日 -->
+        <view class="stat card">
+            <view class="stat-row">
+                <view class="stat-item">
+                    <text class="stat-num">{{todayCount}}</text>
+                    <text class="stat-label">今天的番茄</text>
+                </view>
+                <view class="stat-divider"></view>
+                <view class="stat-item">
+                    <text class="stat-num">{{todayMinutes}}</text>
+                    <text class="stat-label">今天专注分钟</text>
+                </view>
+                <view class="stat-divider"></view>
+                <view class="stat-item">
+                    <text class="stat-num">{{totalMinutes}}</text>
+                    <text class="stat-label">累计分钟</text>
+                </view>
+            </view>
+            <text class="stat-clear" bindtap="onResetToday">清掉今天的记录</text>
+        </view>
+
+        <view class="foot-note">专注的时候手机放远一点，比什么都管用</view>
+    </view>
+</view>

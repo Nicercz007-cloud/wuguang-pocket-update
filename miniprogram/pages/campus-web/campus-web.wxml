@@ -1,0 +1,11 @@
+<web-view wx:if="{{showWeb}}" src="{{url}}" binderror="onWebError"></web-view>
+<view wx:else class="entry">
+  <view class="entry-card">
+    <text class="eyebrow">中南大学官方链接</text>
+    <text class="title">{{title}}</text>
+    <text class="url">{{url}}</text>
+    <text class="hint">校内系统可能需要统一身份认证。小程序内打开需在微信公众平台配置对应业务域名；如未配置，请复制地址在浏览器中打开。</text>
+    <button class="primary" bindtap="onView">尝试在小程序内打开</button>
+    <button class="secondary" bindtap="onCopy">复制网址</button>
+  </view>
+</view>

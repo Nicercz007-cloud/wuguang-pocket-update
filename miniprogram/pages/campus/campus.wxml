@@ -1,0 +1,18 @@
+<view class="campus-page">
+  <view class="hero">
+    <text class="hero-kicker">CSU · CAMPUS</text>
+    <text class="hero-title">中南大学服务</text>
+    <text class="hero-desc">常用校内入口，集中放在口袋里。</text>
+  </view>
+  <view class="notice">以下链接通往中南大学官方站点。登录请仅在学校页面完成。</view>
+  <view class="section" wx:for="{{groups}}" wx:for-item="group" wx:key="*this">
+    <text class="section-title">{{group}}</text>
+    <block wx:for="{{links}}" wx:for-item="link" wx:key="id">
+      <view wx:if="{{link.group === group}}" class="link-card" data-id="{{link.id}}" bindtap="onOpen" hover-class="pressed">
+        <view class="link-mark">{{link.mark || '中'}}</view>
+        <view class="link-copy"><text class="link-title">{{link.name}}</text><text class="link-desc">{{link.desc}}</text></view>
+        <text class="link-arrow">›</text>
+      </view>
+    </block>
+  </view>
+</view>

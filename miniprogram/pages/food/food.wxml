@@ -1,0 +1,132 @@
+<view class="page" style="{{themeStyle}}">
+    <image wx:if="{{bgImage}}" class="bg-photo" src="{{bgImage}}" mode="aspectFill"></image>
+    <view wx:if="{{bgImage}}" class="bg-wash"></view>
+
+    <view class="nav" style="padding-top:{{statusBarHeight}}px">
+        <view class="nav-inner">
+            <view>
+                <text class="nav-title">吃什么</text>
+                <text class="nav-sub">今天 {{todayCount}} 顿 · 这周 {{weekCount}} 顿</text>
+            </view>
+        </view>
+    </view>
+
+    <view class="layer">
+        <view class="quick">
+            <view class="quick-card" wx:for="{{slots}}" wx:key="key" data-slot="{{item.key}}" bindtap="onOpenSheet" hover-class="press" hover-stay-time="80">
+                <view class="quick-badge">{{item.initial}}</view>
+                <text class="quick-label">{{item.label}}</text>
+            </view>
+        </view>
+
+        <view class="group" wx:for="{{groups}}" wx:key="key" wx:for-item="group">
+            <view class="group-head">
+                <text class="group-label">{{group.label}}</text>
+                <text class="group-sub">{{group.sub}}</text>
+                <view class="group-line"></view>
+            </view>
+
+            <view class="meal" wx:for="{{group.items}}" wx:key="id" wx:for-item="meal">
+                <image
+                    wx:if="{{meal.image}}"
+                    class="meal-photo"
+                    src="{{meal.image}}"
+                    mode="aspectFill"
+                    data-src="{{meal.image}}"
+                    bindtap="onPreview"
+                ></image>
+                <view wx:else class="meal-photo meal-photo-empty">
+                    <text class="meal-photo-text">{{meal.slotLabel}}</text>
+                </view>
+
+                <view class="meal-body">
+                    <view class="meal-head">
+                        <text class="meal-title">{{meal.title}}</text>
+                        <text class="meal-slot">{{meal.slotLabel}}</text>
+                    </view>
+                    <view class="meal-meta">
+                        <text class="meal-time">{{meal.timeText}}</text>
+                        <view class="stars">
+                            <view class="star {{dot.on ? 'is-on' : ''}}" wx:for="{{meal.stars}}" wx:for-item="dot" wx:key="value"></view>
+                        </view>
+                    </view>
+                    <text class="meal-note" wx:if="{{meal.note}}">{{meal.note}}</text>
+                </view>
+
+                <view class="meal-del" data-id="{{meal.id}}" catchtap="onRemoveMeal" hover-class="press" hover-stay-time="80">删</view>
+            </view>
+        </view>
+
+        <view class="empty card" wx:if="{{total === 0}}">
+            <text class="empty-title">还没有记过一顿饭</text>
+            <text class="empty-desc">吃到好东西的时候顺手拍一张，过一阵回头看会很有意思。</text>
+            <view class="btn-ghost empty-btn" data-slot="lunch" bindtap="onOpenSheet" hover-class="press" hover-stay-time="80">记第一顿</view>
+        </view>
+
+        <view class="foot-note" wx:if="{{total > 0}}">长按或点「删」可以移除记录</view>
+    </view>
+
+    <!-- 记一顿 -->
+    <view class="sheet-mask" wx:if="{{showSheet}}" bindtap="onCloseSheet"></view>
+    <view class="sheet" wx:if="{{showSheet}}">
+        <view class="sheet-head">
+            <text class="sheet-title">记一顿</text>
+            <text class="sheet-close" bindtap="onCloseSheet">关闭</text>
+        </view>
+
+        <view class="photo-picker" bindtap="onPickImage" hover-class="press" hover-stay-time="80">
+            <image wx:if="{{form.image}}" class="photo-preview" src="{{form.image}}" mode="aspectFill"></image>
+            <view wx:else class="photo-empty">
+                <text class="photo-plus">+</text>
+                <text class="photo-hint">拍张照</text>
+            </view>
+        </view>
+        <view class="photo-clear" wx:if="{{form.image}}" bindtap="onClearImage" hover-class="press" hover-stay-time="80">去掉照片</view>
+
+        <input
+            class="sheet-input"
+            placeholder="这顿吃了什么"
+            placeholder-class="ph"
+            value="{{form.title}}"
+            maxlength="20"
+            bindinput="onTitleInput"
+        />
+
+        <view class="sheet-row">
+            <text class="sheet-label">哪一顿</text>
+            <view class="chip-row">
+                <view
+                    class="chip {{form.slot === item.key ? 'is-on' : ''}}"
+                    wx:for="{{slots}}"
+                    wx:key="key"
+                    data-key="{{item.key}}"
+                    bindtap="onSlotTap"
+                 hover-class="press" hover-stay-time="80">{{item.label}}</view>
+            </view>
+        </view>
+
+        <view class="sheet-row">
+            <text class="sheet-label">好吃吗</text>
+            <view class="rating-row">
+                <view
+                    class="rating-dot {{form.rating >= item ? 'is-on' : ''}}"
+                    wx:for="{{ratingDots}}"
+                    wx:key="*this"
+                    data-value="{{item}}"
+                    bindtap="onRatingTap"
+                ></view>
+            </view>
+        </view>
+
+        <input
+            class="sheet-input"
+            placeholder="说两句（可选）"
+            placeholder-class="ph"
+            value="{{form.note}}"
+            maxlength="40"
+            bindinput="onNoteInput"
+        />
+
+        <view class="btn-primary sheet-save" bindtap="onSaveMeal" hover-class="press" hover-stay-time="80">记下这顿</view>
+    </view>
+</view>

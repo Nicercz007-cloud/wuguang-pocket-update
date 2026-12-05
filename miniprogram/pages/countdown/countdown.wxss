@@ -1,0 +1,319 @@
+.page {
+    padding-bottom: 90rpx;
+    background-image: linear-gradient(160deg, var(--bg1) 0%, var(--bg2) 100%);
+}
+
+.layer {
+    position: relative;
+    z-index: 2;
+    padding: 20rpx 32rpx 0;
+}
+
+/* ---------- 顶部 ---------- */
+
+.head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20rpx;
+    padding: 6rpx 4rpx 22rpx;
+}
+
+.head-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.head-title {
+    font-size: 36rpx;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: 1rpx;
+    display: block;
+}
+
+.head-hint {
+    font-size: 21rpx;
+    color: var(--ink3);
+    line-height: 1.65;
+    display: block;
+    margin-top: 8rpx;
+}
+
+.head-add {
+    flex: none;
+    height: 62rpx;
+    padding: 0 26rpx;
+    border-radius: 999rpx;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 24rpx;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ---------- 倒计时卡 ---------- */
+
+.cd-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20rpx;
+}
+
+.cd-card {
+    background: var(--card);
+    border-radius: 30rpx;
+    padding: 26rpx 28rpx 22rpx;
+    box-shadow: var(--shadow);
+    border: 1rpx solid var(--line);
+}
+
+.cd-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16rpx;
+}
+
+.cd-title-row {
+    display: flex;
+    align-items: center;
+    gap: 12rpx;
+    flex: 1;
+    min-width: 0;
+}
+
+.cd-dot {
+    width: 12rpx;
+    height: 12rpx;
+    border-radius: 50%;
+    flex: none;
+}
+
+.cd-title {
+    font-size: 29rpx;
+    font-weight: 600;
+    color: var(--ink);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.cd-date {
+    flex: none;
+    font-size: 20rpx;
+    color: var(--ink3);
+}
+
+.cd-main {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-top: 14rpx;
+    gap: 14rpx;
+}
+
+.cd-big {
+    display: flex;
+    align-items: baseline;
+    gap: 6rpx;
+    flex: none;
+}
+
+.cd-num {
+    font-size: 84rpx;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -2rpx;
+    font-variant-numeric: tabular-nums;
+}
+
+.cd-num.is-over {
+    color: var(--ink3);
+}
+
+.cd-unit {
+    font-size: 24rpx;
+    font-weight: 600;
+    color: var(--ink3);
+}
+
+.cd-clock {
+    display: flex;
+    gap: 8rpx;
+    padding-bottom: 8rpx;
+}
+
+.cd-box {
+    min-width: 64rpx;
+    padding: 10rpx 6rpx 8rpx;
+    border-radius: 14rpx;
+    background: var(--track);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rpx;
+}
+
+.cd-box-num {
+    font-size: 27rpx;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+}
+
+.cd-box-label {
+    font-size: 16rpx;
+    color: var(--ink3);
+    line-height: 1.2;
+}
+
+.cd-track {
+    height: 8rpx;
+    border-radius: 999rpx;
+    background: var(--track);
+    overflow: hidden;
+    margin-top: 22rpx;
+}
+
+.cd-fill {
+    height: 100%;
+    border-radius: 999rpx;
+    transition: width 0.4s ease;
+}
+
+.cd-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 12rpx;
+}
+
+.cd-days {
+    font-size: 21rpx;
+    color: var(--ink2);
+    font-weight: 600;
+}
+
+.cd-days.is-over {
+    color: var(--ink3);
+    font-weight: 500;
+}
+
+.cd-pct {
+    font-size: 19rpx;
+    color: var(--ink3);
+}
+
+/* ---------- 空态 ---------- */
+
+.empty {
+    padding: 30rpx 4rpx;
+}
+
+.empty-title {
+    font-size: 28rpx;
+    font-weight: 600;
+    color: var(--ink);
+    display: block;
+}
+
+.empty-desc {
+    font-size: 22rpx;
+    color: var(--ink3);
+    line-height: 1.7;
+    display: block;
+    margin-top: 10rpx;
+}
+
+.idea-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14rpx;
+    margin-top: 24rpx;
+}
+
+.idea {
+    display: flex;
+    align-items: center;
+    gap: 14rpx;
+    padding: 18rpx 24rpx;
+    background: var(--card);
+    border-radius: 22rpx;
+    border: 1rpx solid var(--line);
+    box-shadow: var(--shadow);
+}
+
+.idea-title {
+    font-size: 24rpx;
+    color: var(--ink);
+}
+
+.idea-add {
+    font-size: 20rpx;
+    color: var(--accent);
+}
+
+.foot-note {
+    text-align: center;
+    font-size: 20rpx;
+    color: var(--ink3);
+    padding: 36rpx 0;
+    opacity: 0.8;
+}
+
+/* ---------- 弹层 ---------- */
+
+.sheet-input {
+    width: 100%;
+    height: 92rpx;
+    border-bottom: 1rpx solid var(--line);
+    font-size: 30rpx;
+    color: var(--ink);
+}
+
+.sheet-row {
+    display: flex;
+    align-items: center;
+    gap: 22rpx;
+    padding: 26rpx 0;
+    border-bottom: 1rpx solid var(--line);
+}
+
+.sheet-label {
+    font-size: 22rpx;
+    color: var(--ink3);
+    flex: none;
+    width: 130rpx;
+}
+
+.val-box {
+    min-width: 180rpx;
+    padding: 14rpx 24rpx;
+    border-radius: 16rpx;
+    background: var(--track);
+    color: var(--ink);
+    font-size: 25rpx;
+    font-weight: 600;
+    text-align: center;
+}
+
+.sheet-clear {
+    font-size: 21rpx;
+    color: var(--ink3);
+    padding: 8rpx 0;
+}
+
+.sheet-save {
+    margin-top: 34rpx;
+}
+
+.sheet-del {
+    text-align: center;
+    font-size: 23rpx;
+    color: #C9564F;
+    padding: 26rpx 0 0;
+}

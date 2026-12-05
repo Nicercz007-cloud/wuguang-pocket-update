@@ -1,0 +1,176 @@
+.tabbar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 50;
+    background: var(--tab-bg, rgba(255, 255, 255, 0.94));
+    border-top: 1rpx solid var(--line, rgba(0, 0, 0, 0.08));
+    padding-bottom: env(safe-area-inset-bottom);
+    box-shadow: 0 -8rpx 30rpx rgba(60, 44, 34, 0.05);
+}
+
+.tabbar-inner {
+    display: flex;
+    height: 108rpx;
+}
+
+.tab {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: var(--ink3, #A79E9A);
+    transition: color 0.18s ease, transform 0.16s ease;
+}
+
+/* 按下去缩一点点，切过去图标弹一下 */
+.tab-press {
+    transform: scale(0.92);
+}
+
+.tab.is-on {
+    color: var(--accent, #F2703F);
+}
+
+.tab-text {
+    font-size: 20rpx;
+    letter-spacing: 1rpx;
+    margin-top: 4rpx;
+}
+
+.tab.is-on .tab-text {
+    font-weight: 600;
+}
+
+/* ---------- 纯 CSS 图标 ---------- */
+
+.icon {
+    position: relative;
+    width: 40rpx;
+    height: 40rpx;
+    transition: transform 0.18s ease;
+}
+
+.tab.is-on .icon {
+    transform: translateY(-2rpx) scale(1.04);
+    animation: tabBounce 0.36s cubic-bezier(0.2, 1.5, 0.5, 1);
+}
+
+@keyframes tabBounce {
+    0% {
+        transform: translateY(2rpx) scale(0.88);
+    }
+    60% {
+        transform: translateY(-6rpx) scale(1.1);
+    }
+    100% {
+        transform: translateY(-2rpx) scale(1.04);
+    }
+}
+
+.icon-today::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 30rpx;
+    height: 30rpx;
+    margin: -15rpx 0 0 -15rpx;
+    border: 4rpx solid currentColor;
+    border-radius: 50%;
+    box-sizing: border-box;
+    opacity: 0.9;
+}
+
+.icon-today::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 9rpx;
+    height: 9rpx;
+    margin: -4rpx 0 0 -4rpx;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.icon-food::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 20rpx;
+    width: 34rpx;
+    height: 16rpx;
+    margin-left: -17rpx;
+    border: 4rpx solid currentColor;
+    border-top: none;
+    border-radius: 0 0 30rpx 30rpx;
+    box-sizing: border-box;
+}
+
+.icon-food::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 8rpx;
+    width: 20rpx;
+    height: 4rpx;
+    margin-left: -10rpx;
+    border-radius: 4rpx;
+    background: currentColor;
+    opacity: 0.5;
+}
+
+.icon-plan::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 32rpx;
+    height: 30rpx;
+    margin: -14rpx 0 0 -16rpx;
+    border: 4rpx solid currentColor;
+    border-radius: 9rpx;
+    box-sizing: border-box;
+}
+
+.icon-plan::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 14rpx;
+    width: 24rpx;
+    height: 4rpx;
+    margin-left: -12rpx;
+    background: currentColor;
+    opacity: 0.5;
+}
+
+.icon-me::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 5rpx;
+    width: 14rpx;
+    height: 14rpx;
+    margin-left: -7rpx;
+    border: 4rpx solid currentColor;
+    border-radius: 50%;
+    box-sizing: border-box;
+}
+
+.icon-me::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: 4rpx;
+    width: 28rpx;
+    height: 14rpx;
+    margin-left: -14rpx;
+    border: 4rpx solid currentColor;
+    border-bottom: none;
+    border-radius: 22rpx 22rpx 0 0;
+    box-sizing: border-box;
+}

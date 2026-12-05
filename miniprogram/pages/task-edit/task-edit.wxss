@@ -1,0 +1,169 @@
+.page {
+    padding-bottom: 220rpx;
+    background-image: linear-gradient(160deg, var(--bg1) 0%, var(--bg2) 100%);
+}
+
+.layer {
+    padding: 24rpx 32rpx 0;
+}
+
+.block {
+    background: var(--card);
+    border-radius: 30rpx;
+    padding: 28rpx 28rpx 30rpx;
+    margin-bottom: 22rpx;
+    box-shadow: var(--shadow);
+    border: 1rpx solid var(--line);
+}
+
+.block-label {
+    font-size: 22rpx;
+    color: var(--ink3);
+    letter-spacing: 1rpx;
+    display: block;
+    margin-bottom: 18rpx;
+}
+
+.title-input {
+    font-size: 36rpx;
+    font-weight: 600;
+    color: var(--ink);
+    height: 64rpx;
+    width: 100%;
+}
+
+.ph {
+    color: var(--ink3);
+    font-size: 28rpx;
+    font-weight: 400;
+}
+
+.note-input {
+    width: 100%;
+    min-height: 110rpx;
+    font-size: 27rpx;
+    color: var(--ink);
+    line-height: 1.7;
+}
+
+/* ---------- 选项 ---------- */
+
+.sub {
+    margin-top: 24rpx;
+    padding-top: 22rpx;
+    border-top: 1rpx solid var(--line);
+}
+
+.day-row {
+    display: flex;
+    gap: 14rpx;
+}
+
+.day-chip {
+    flex: 1;
+    height: 62rpx;
+    border-radius: 18rpx;
+    background: var(--track);
+    color: var(--ink2);
+    font-size: 24rpx;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2rpx solid transparent;
+}
+
+.day-chip.is-on {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-color: var(--accent);
+    font-weight: 600;
+}
+
+.line {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20rpx 0;
+    gap: 20rpx;
+}
+
+.line-label {
+    font-size: 25rpx;
+    color: var(--ink2);
+    flex: none;
+}
+
+.line-value {
+    font-size: 25rpx;
+    color: var(--ink3);
+}
+
+.time-pair {
+    display: flex;
+    align-items: center;
+    gap: 12rpx;
+}
+
+.time-box {
+    min-width: 128rpx;
+    padding: 14rpx 22rpx;
+    border-radius: 16rpx;
+    background: var(--track);
+    color: var(--ink);
+    font-size: 27rpx;
+    font-weight: 600;
+    text-align: center;
+}
+
+.dash {
+    color: var(--ink3);
+    font-size: 24rpx;
+}
+
+.hint {
+    display: block;
+    font-size: 20rpx;
+    color: var(--ink3);
+    line-height: 1.7;
+    margin-top: 8rpx;
+}
+
+.text-btn {
+    font-size: 22rpx;
+    color: var(--accent);
+    margin-top: 16rpx;
+}
+
+.chip-row.small .chip {
+    padding: 12rpx 22rpx;
+    font-size: 22rpx;
+}
+
+/* ---------- 危险操作 ---------- */
+
+.danger {
+    text-align: center;
+    font-size: 24rpx;
+    color: #C9564F;
+    padding: 26rpx 0;
+}
+
+.bottom-space {
+    height: 20rpx;
+}
+
+/* ---------- 底部保存 ---------- */
+
+.foot-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 20rpx 32rpx calc(24rpx + env(safe-area-inset-bottom));
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, var(--bg1) 55%);
+    z-index: 30;
+}
+
+.btn-primary.is-off {
+    opacity: 0.6;
+}

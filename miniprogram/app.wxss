@@ -1,0 +1,424 @@
+page {
+    --bg1: #FFF8F2;
+    --bg2: #FFE7D6;
+    --card: rgba(255, 255, 255, 0.86);
+    --card-strong: #FFFFFF;
+    --ink: #2C2825;
+    --ink2: #6C635E;
+    --ink3: #A79E9A;
+    --line: rgba(44, 40, 37, 0.08);
+    --accent: #F2703F;
+    --accent-soft: rgba(242, 112, 63, 0.12);
+    --shadow: 0 10rpx 30rpx rgba(120, 84, 62, 0.08);
+    --tab-bg: rgba(255, 255, 255, 0.94);
+
+    min-height: 100%;
+    background: #FFF8F2;
+    color: #2C2825;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+view,
+text,
+scroll-view,
+button,
+input,
+textarea {
+    box-sizing: border-box;
+}
+
+button {
+    border-radius: 12rpx;
+    padding: 0;
+    margin: 0;
+    line-height: normal;
+    background: transparent;
+}
+
+button::after {
+    border: none;
+}
+
+/* ---------- 页面骨架与背景 ---------- */
+
+.page {
+    position: relative;
+    min-height: 100vh;
+    padding-bottom: 210rpx;
+    background-image: linear-gradient(160deg, var(--bg1) 0%, var(--bg2) 100%);
+    background-color: var(--bg1);
+    background-attachment: fixed;
+    color: var(--ink);
+}
+
+.bg-photo {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 0;
+}
+
+.bg-wash {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 1;
+    background: linear-gradient(170deg, var(--bg1) 0%, var(--bg2) 100%);
+    opacity: 0.74;
+}
+
+.layer {
+    position: relative;
+    z-index: 2;
+}
+
+/* ---------- 自定义导航 ---------- */
+
+.nav {
+    position: relative;
+    z-index: 3;
+    padding-left: 36rpx;
+    padding-right: 36rpx;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.nav-inner {
+    height: 88rpx;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+}
+
+.nav-title {
+    font-size: 34rpx;
+    font-weight: 600;
+    letter-spacing: 1rpx;
+    color: var(--ink);
+}
+
+.nav-sub {
+    font-size: 22rpx;
+    color: var(--ink3);
+    margin-top: 4rpx;
+}
+
+/* ---------- 通用卡片 ---------- */
+
+.card {
+    background: var(--card);
+    border-radius: 32rpx;
+    box-shadow: var(--shadow);
+    border: 1rpx solid var(--line);
+}
+
+.sec-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8rpx 8rpx 18rpx;
+}
+
+.sec-title {
+    font-size: 26rpx;
+    font-weight: 600;
+    color: var(--ink2);
+    letter-spacing: 1rpx;
+}
+
+.sec-extra {
+    font-size: 22rpx;
+    color: var(--ink3);
+}
+
+.muted {
+    color: var(--ink3);
+}
+
+.dim {
+    color: var(--ink2);
+}
+
+/* ---------- 通用按钮 ---------- */
+
+.btn-primary {
+    height: 92rpx;
+    border-radius: 999rpx;
+    background: var(--accent);
+    color: #FFFFFF;
+    font-size: 30rpx;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 12rpx 28rpx rgba(242, 112, 63, 0.28);
+}
+
+.btn-primary.is-plain {
+    background: transparent;
+    color: var(--accent);
+    border: 2rpx solid var(--accent);
+    box-shadow: none;
+}
+
+.btn-ghost {
+    height: 84rpx;
+    border-radius: 999rpx;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 28rpx;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ---------- 状态 ---------- */
+
+.state-box {
+    padding: 60rpx 40rpx;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12rpx;
+}
+
+.state-title {
+    font-size: 28rpx;
+    color: var(--ink2);
+    font-weight: 600;
+}
+
+.state-desc {
+    font-size: 24rpx;
+    color: var(--ink3);
+    text-align: center;
+    line-height: 1.6;
+}
+
+.spinner {
+    width: 44rpx;
+    height: 44rpx;
+    border-radius: 50%;
+    border: 4rpx solid var(--accent-soft);
+    border-top-color: var(--accent);
+    animation: lp-spin 0.8s linear infinite;
+}
+
+@keyframes lp-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ---------- 底部弹层 ---------- */
+
+.sheet-mask {
+    position: fixed;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(24, 20, 18, 0.42);
+    z-index: 90;
+}
+
+.sheet {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 91;
+    background: var(--card-strong);
+    border-radius: 40rpx 40rpx 0 0;
+    padding: 24rpx 36rpx calc(40rpx + env(safe-area-inset-bottom));
+    max-height: 84vh;
+    overflow-y: auto;
+}
+
+.sheet-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 20rpx;
+}
+
+.sheet-title {
+    font-size: 32rpx;
+    font-weight: 600;
+    color: var(--ink);
+}
+
+.sheet-close {
+    font-size: 26rpx;
+    color: var(--ink3);
+    padding: 8rpx 12rpx;
+}
+
+/* ---------- 表单元素 ---------- */
+
+.field {
+    padding: 22rpx 0;
+    border-bottom: 1rpx solid var(--line);
+}
+
+.field-label {
+    font-size: 24rpx;
+    color: var(--ink3);
+    margin-bottom: 12rpx;
+}
+
+.field-input {
+    font-size: 30rpx;
+    color: var(--ink);
+    width: 100%;
+    height: 52rpx;
+}
+
+.field-textarea {
+    font-size: 28rpx;
+    color: var(--ink);
+    width: 100%;
+    height: 120rpx;
+    line-height: 1.6;
+}
+
+.ph {
+    color: var(--ink3);
+    font-size: 28rpx;
+}
+
+.chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16rpx;
+}
+
+.chip {
+    padding: 14rpx 28rpx;
+    border-radius: 999rpx;
+    background: rgba(127, 127, 127, 0.08);
+    color: var(--ink2);
+    font-size: 24rpx;
+    border: 2rpx solid transparent;
+}
+
+.chip.is-on {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-color: var(--accent);
+    font-weight: 600;
+}
+
+/* ---------- 动效底座 ---------- */
+
+/* 所有可点的地方按下去都有一点回弹，手感比死板的高亮好 */
+.press {
+    transform: scale(0.975);
+    opacity: 0.88;
+    transition: transform 0.16s ease, opacity 0.16s ease;
+}
+
+.tap-scale {
+    transition: transform 0.16s ease, opacity 0.16s ease;
+}
+
+/* 背景柔光：两团缓慢漂移的暖光，不抢内容，只让底色活着 */
+.aura {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.aura-a,
+.aura-b {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle at center, var(--accent) 0%, transparent 68%);
+    opacity: 0.12;
+}
+
+.aura-a {
+    width: 620rpx;
+    height: 620rpx;
+    left: -180rpx;
+    top: -120rpx;
+    animation: auraDrift 19s ease-in-out infinite alternate;
+}
+
+.aura-b {
+    width: 520rpx;
+    height: 520rpx;
+    right: -160rpx;
+    bottom: 160rpx;
+    opacity: 0.09;
+    animation: auraDrift 24s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes auraDrift {
+    0% {
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+    50% {
+        transform: translate3d(40rpx, 60rpx, 0) scale(1.08);
+    }
+    100% {
+        transform: translate3d(-30rpx, 30rpx, 0) scale(0.96);
+    }
+}
+
+/* 统一的入场：轻轻往上浮一点 */
+@keyframes rise {
+    from {
+        opacity: 0;
+        transform: translateY(22rpx);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 进度条从左往右长出来 */
+@keyframes growX {
+    from {
+        transform: scaleX(0);
+    }
+    to {
+        transform: scaleX(1);
+    }
+}
+
+/* 每页顶层的块依次浮现，越靠下越晚一点点 */
+.layer > view {
+    /* 用 backwards 而不是 both：动画结束后恢复普通样式，按压缩放才不会被盖住 */
+    animation: rise 0.46s cubic-bezier(0.22, 0.68, 0.36, 1) backwards;
+}
+
+.layer > view:nth-child(1) { animation-delay: 0s; }
+.layer > view:nth-child(2) { animation-delay: 0.035s; }
+.layer > view:nth-child(3) { animation-delay: 0.07s; }
+.layer > view:nth-child(4) { animation-delay: 0.105s; }
+.layer > view:nth-child(5) { animation-delay: 0.14s; }
+.layer > view:nth-child(6) { animation-delay: 0.175s; }
+.layer > view:nth-child(7) { animation-delay: 0.21s; }
+.layer > view:nth-child(8) { animation-delay: 0.245s; }
+.layer > view:nth-child(9) { animation-delay: 0.28s; }
+.layer > view:nth-child(10) { animation-delay: 0.315s; }
+.layer > view:nth-child(n + 11) { animation-delay: 0.34s; }
+
+/* 顶部标题在每页都轻轻落一下 */
+.nav {
+    animation: rise 0.4s cubic-bezier(0.22, 0.68, 0.36, 1) backwards;
+}

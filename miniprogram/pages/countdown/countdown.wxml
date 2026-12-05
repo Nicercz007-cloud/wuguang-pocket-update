@@ -1,0 +1,116 @@
+<view class="page" style="{{themeStyle}}">
+    <view class="layer">
+        <view class="head">
+            <view class="head-text">
+                <text class="head-title">倒计时</text>
+                <text class="head-hint">{{hint}}</text>
+            </view>
+            <view class="head-add" bindtap="onOpenNew" hover-class="press" hover-stay-time="80">+ 新的</view>
+        </view>
+
+        <view class="cd-list">
+            <view
+                class="cd-card"
+                wx:for="{{items}}"
+                wx:key="id"
+                data-id="{{item.id}}"
+                bindtap="onEditItem"
+                bindlongpress="onLongPress"
+             hover-class="press" hover-stay-time="80">
+                <view class="cd-head">
+                    <view class="cd-title-row">
+                        <view class="cd-dot" style="background:{{item.color}}"></view>
+                        <text class="cd-title">{{item.title}}</text>
+                    </view>
+                    <text class="cd-date">{{item.targetText}}</text>
+                </view>
+
+                <view class="cd-main">
+                    <view class="cd-big">
+                        <text class="cd-num {{item.overdue ? 'is-over' : ''}}" style="{{item.overdue ? '' : 'color:' + item.color}}">{{item.bigNum}}</text>
+                        <text class="cd-unit">{{item.bigUnit}}</text>
+                    </view>
+                    <view class="cd-clock">
+                        <view class="cd-box">
+                            <text class="cd-box-num">{{item.hourText}}</text>
+                            <text class="cd-box-label">时</text>
+                        </view>
+                        <view class="cd-box">
+                            <text class="cd-box-num">{{item.minuteText}}</text>
+                            <text class="cd-box-label">分</text>
+                        </view>
+                        <view class="cd-box">
+                            <text class="cd-box-num">{{item.secondText}}</text>
+                            <text class="cd-box-label">秒</text>
+                        </view>
+                    </view>
+                </view>
+
+                <view class="cd-track">
+                    <view class="cd-fill" style="width:{{item.pct}}%;background:{{item.color}}"></view>
+                </view>
+
+                <view class="cd-foot">
+                    <text class="cd-days {{item.overdue ? 'is-over' : ''}}">{{item.daysText}}</text>
+                    <text class="cd-pct">{{item.progressText}}</text>
+                </view>
+            </view>
+        </view>
+
+        <view class="empty" wx:if="{{empty}}">
+            <text class="empty-title">还没有倒计时</text>
+            <text class="empty-desc">{{hint}}</text>
+            <view class="idea-row">
+                <view class="idea" wx:for="{{ideas}}" wx:key="title" data-index="{{index}}" bindtap="onUseIdea" hover-class="press" hover-stay-time="80">
+                    <text class="idea-title">{{item.title}}</text>
+                    <text class="idea-add">添加</text>
+                </view>
+            </view>
+        </view>
+
+        <view class="foot-note" wx:if="{{!empty}}">点卡片可以改，长按可以删 · 秒数会自己走</view>
+    </view>
+
+    <!-- 新建 / 编辑 -->
+    <view class="sheet-mask" wx:if="{{showSheet}}" bindtap="onCloseSheet"></view>
+    <view class="sheet" wx:if="{{showSheet}}">
+        <view class="sheet-head">
+            <text class="sheet-title">{{editing ? '改一下' : '新的倒计时'}}</text>
+            <text class="sheet-close" bindtap="onCloseSheet">关闭</text>
+        </view>
+
+        <input
+            class="sheet-input"
+            placeholder="离什么还有多久，比如：放寒假、交房租"
+            placeholder-class="ph"
+            value="{{form.title}}"
+            maxlength="16"
+            bindinput="onTitleInput"
+        />
+
+        <view class="sheet-row">
+            <text class="sheet-label">那天</text>
+            <picker mode="date" value="{{form.dateKey}}" bindchange="onDateChange">
+                <view class="val-box">{{form.dateKey || '选日期'}}</view>
+            </picker>
+        </view>
+
+        <view class="sheet-row">
+            <text class="sheet-label">几点</text>
+            <picker mode="time" value="{{form.time || '00:00'}}" bindchange="onTimeChange">
+                <view class="val-box">{{form.time || '一整天'}}</view>
+            </picker>
+            <text class="sheet-clear" wx:if="{{form.time}}" bindtap="onClearTime">清空</text>
+        </view>
+
+        <view class="sheet-row">
+            <text class="sheet-label">从哪天算</text>
+            <picker mode="date" value="{{form.startKey}}" bindchange="onStartChange">
+                <view class="val-box">{{form.startKey || '今天'}}</view>
+            </picker>
+        </view>
+
+        <view class="btn-primary sheet-save" bindtap="onSave" hover-class="press" hover-stay-time="80">{{editing ? '保存' : '加上'}}</view>
+        <view class="sheet-del" wx:if="{{editing}}" bindtap="onRemove" hover-class="press" hover-stay-time="80">删掉这个倒计时</view>
+    </view>
+</view>

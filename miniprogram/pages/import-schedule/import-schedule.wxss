@@ -1,0 +1,333 @@
+.page {
+    padding-bottom: 90rpx;
+    background-image: linear-gradient(160deg, var(--bg1) 0%, var(--bg2) 100%);
+}
+
+.layer {
+    position: relative;
+    z-index: 2;
+    padding: 22rpx 32rpx 0;
+}
+
+.card {
+    background: var(--card);
+    border-radius: 30rpx;
+    box-shadow: var(--shadow);
+    border: 1rpx solid var(--line);
+}
+
+/* ---------- 说明 ---------- */
+
+/* ---------- 粘贴区 ---------- */
+
+.paste {
+    margin-top: 20rpx;
+    padding: 20rpx 24rpx 16rpx;
+}
+
+.paste-input {
+    width: 100%;
+    height: 300rpx;
+    font-size: 23rpx;
+    line-height: 1.7;
+    color: var(--ink);
+}
+
+.paste-bar {
+    display: flex;
+    align-items: center;
+    gap: 26rpx;
+    padding-top: 14rpx;
+    border-top: 1rpx solid var(--line);
+}
+
+.paste-btn {
+    font-size: 21rpx;
+    color: var(--accent);
+    padding: 6rpx 0;
+}
+
+.paste-file {
+    font-size: 21rpx;
+    font-weight: 600;
+    color: #FFFFFF;
+    background: var(--accent);
+    padding: 10rpx 24rpx;
+    border-radius: 999rpx;
+    margin-right: auto;
+}
+
+.paste-note {
+    font-size: 18rpx;
+    color: var(--ink3);
+    display: block;
+    padding-top: 10rpx;
+}
+
+.ph {
+    color: var(--ink3);
+    font-size: 22rpx;
+    line-height: 1.7;
+}
+
+/* ---------- 选项 ---------- */
+
+.opt {
+    margin-top: 20rpx;
+    padding: 8rpx 24rpx 16rpx;
+}
+
+.opt-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18rpx;
+    padding: 20rpx 0;
+    border-bottom: 1rpx solid var(--line);
+}
+
+.opt-title {
+    flex: 1;
+    min-width: 0;
+    font-size: 24rpx;
+    font-weight: 600;
+    color: var(--ink);
+    display: block;
+}
+
+.opt-right {
+    display: flex;
+    align-items: center;
+    gap: 12rpx;
+    flex: none;
+}
+
+.opt-clear {
+    font-size: 20rpx;
+    color: var(--ink3);
+}
+
+.opt-now {
+    font-size: 19rpx;
+    color: var(--accent);
+    padding-top: 12rpx;
+    display: block;
+}
+
+.val-box {
+    min-width: 150rpx;
+    padding: 12rpx 20rpx;
+    border-radius: 14rpx;
+    background: var(--track);
+    color: var(--ink);
+    font-size: 23rpx;
+    font-weight: 600;
+    text-align: center;
+}
+
+.stepper {
+    display: flex;
+    align-items: center;
+    gap: 6rpx;
+    flex: none;
+}
+
+.step-btn {
+    width: 58rpx;
+    height: 58rpx;
+    border-radius: 16rpx;
+    background: var(--track);
+    color: var(--ink2);
+    font-size: 28rpx;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.step-val {
+    min-width: 76rpx;
+    text-align: center;
+    font-size: 24rpx;
+    font-weight: 700;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+}
+
+/* ---------- 主按钮 ---------- */
+
+.parse-btn {
+    margin-top: 24rpx;
+    height: 92rpx;
+    font-size: 29rpx;
+}
+
+/* ---------- 识别结果 ---------- */
+
+.result {
+    margin-top: 28rpx;
+}
+
+.result-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding: 0 6rpx 16rpx;
+}
+
+.result-title {
+    font-size: 27rpx;
+    font-weight: 700;
+    color: var(--ink);
+}
+
+.result-skip {
+    font-size: 19rpx;
+    color: var(--ink3);
+}
+
+.day-group {
+    margin-bottom: 18rpx;
+    background: var(--card);
+    border-radius: 26rpx;
+    padding: 18rpx 22rpx 8rpx;
+    box-shadow: var(--shadow);
+    border: 1rpx solid var(--line);
+}
+
+.day-name {
+    font-size: 21rpx;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 1rpx;
+    display: block;
+    padding-bottom: 8rpx;
+}
+
+.course {
+    display: flex;
+    align-items: center;
+    gap: 14rpx;
+    padding: 16rpx 0;
+    border-top: 1rpx solid var(--line);
+}
+
+.course-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.course-title {
+    font-size: 25rpx;
+    font-weight: 600;
+    color: var(--ink);
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.course-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0;
+    margin-top: 6rpx;
+}
+
+.course-time {
+    font-size: 19rpx;
+    color: var(--ink2);
+    font-variant-numeric: tabular-nums;
+}
+
+.course-dot {
+    font-size: 19rpx;
+    color: var(--ink3);
+    margin: 0 8rpx;
+}
+
+.course-weeks {
+    font-size: 19rpx;
+    color: var(--ink3);
+}
+
+.course-place {
+    font-size: 19rpx;
+    color: var(--ink3);
+    margin-left: 8rpx;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 260rpx;
+}
+
+.course-del {
+    flex: none;
+    width: 52rpx;
+    height: 52rpx;
+    border-radius: 50%;
+    background: var(--track);
+    color: var(--ink3);
+    font-size: 26rpx;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.import-btn {
+    margin-top: 26rpx;
+    height: 92rpx;
+    font-size: 29rpx;
+}
+
+/* ---------- 空态 ---------- */
+
+.empty {
+    margin-top: 26rpx;
+    padding: 26rpx 24rpx;
+    background: var(--card);
+    border-radius: 26rpx;
+    border: 1rpx solid var(--line);
+}
+
+.empty-title {
+    font-size: 26rpx;
+    font-weight: 600;
+    color: var(--ink);
+    display: block;
+}
+
+.empty-btn {
+    margin-top: 20rpx;
+    height: 78rpx;
+    font-size: 24rpx;
+}
+
+/* ---------- 已导入 ---------- */
+
+.imported {
+    margin-top: 22rpx;
+    padding: 22rpx 24rpx;
+    display: flex;
+    align-items: center;
+    gap: 16rpx;
+}
+
+.imported-title {
+    flex: 1;
+    min-width: 0;
+    font-size: 24rpx;
+    font-weight: 600;
+    color: var(--ink);
+    display: block;
+}
+
+.imported-clear {
+    flex: none;
+    font-size: 21rpx;
+    color: #C9564F;
+    padding: 10rpx 18rpx;
+    border-radius: 999rpx;
+    background: rgba(201, 86, 79, 0.1);
+}
+

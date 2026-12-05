@@ -1,0 +1,2470 @@
+/* ---------- 顶部 ---------- */
+.campus-shortcut{display:flex;align-items:center;gap:18rpx;padding:22rpx 24rpx;margin-bottom:20rpx;background:linear-gradient(110deg,#f2f6ff,#fff)}
+.campus-shortcut-mark{width:68rpx;height:68rpx;border-radius:18rpx;background:#244d92;color:#fff;font-size:20rpx;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none}
+.campus-shortcut-copy{min-width:0;flex:1;display:flex;flex-direction:column;gap:6rpx}
+.campus-shortcut-title{font-size:27rpx;color:#193d78;font-weight:700}
+.campus-shortcut-desc{font-size:21rpx;color:#687e9e}
+.campus-shortcut-arrow{font-size:38rpx;color:#6989b4}
+
+.nav-left {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.title-row {
+    display: flex;
+    align-items: baseline;
+    gap: 16rpx;
+}
+
+.nav-title {
+    font-size: 46rpx;
+    font-weight: 700;
+    letter-spacing: 1rpx;
+    color: var(--ink);
+    line-height: 1.1;
+}
+
+.back-today {
+    font-size: 21rpx;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 5rpx 16rpx;
+    border-radius: 999rpx;
+}
+
+.nav-sub {
+    font-size: 22rpx;
+    color: var(--ink3);
+    margin-top: 10rpx;
+}
+
+.avatar {
+    width: 74rpx;
+    height: 74rpx;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #FFFFFF;
+    font-size: 28rpx;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8rpx 22rpx rgba(0, 0, 0, 0.14);
+    flex: none;
+    margin-left: 20rpx;
+}
+
+.layer {
+    position: relative;
+    z-index: 2;
+    padding: 10rpx 32rpx 0;
+}
+
+/* ---------- 一周 ---------- */
+
+.week {
+    display: flex;
+    justify-content: space-between;
+    padding: 18rpx 10rpx;
+}
+
+.week-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6rpx;
+    padding: 12rpx 0;
+    border-radius: 22rpx;
+    transition: background 0.18s ease;
+}
+
+.week-name {
+    font-size: 20rpx;
+    color: var(--ink3);
+}
+
+.week-day {
+    font-size: 30rpx;
+    font-weight: 600;
+    color: var(--ink2);
+    line-height: 1.2;
+}
+
+.week-dot {
+    width: 28rpx;
+    height: 6rpx;
+    border-radius: 999rpx;
+    background: var(--track);
+    overflow: hidden;
+}
+
+.week-dot-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 999rpx;
+}
+
+.week-item.is-on {
+    background: var(--accent-soft);
+}
+
+.week-item.is-on .week-day,
+.week-item.is-on .week-name {
+    color: var(--accent);
+}
+
+.week-item.is-today .week-name {
+    color: var(--accent);
+    font-weight: 600;
+}
+
+/* ---------- 要盯住的事（阶段计划 / 倒计时 / 长期目标） ---------- */
+
+.board {
+    margin-top: 20rpx;
+    overflow: hidden;
+}
+
+.board-stage {
+    display: flex;
+    align-items: center;
+    gap: 18rpx;
+    padding: 22rpx 24rpx;
+    background: var(--accent-soft);
+}
+
+.bs-badge {
+    width: 56rpx;
+    height: 56rpx;
+    border-radius: 18rpx;
+    background: var(--accent);
+    color: #FFFFFF;
+    font-size: 24rpx;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+}
+
+.bs-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.bs-title {
+    font-size: 24rpx;
+    font-weight: 700;
+    color: var(--accent);
+    display: block;
+}
+
+.bs-focus {
+    font-size: 19rpx;
+    color: var(--ink2);
+    line-height: 1.5;
+    display: block;
+    margin-top: 5rpx;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.bs-arrow {
+    font-size: 30rpx;
+    color: var(--accent);
+    flex: none;
+    opacity: 0.75;
+}
+
+/* 倒计时 */
+
+.board-cd {
+    padding: 18rpx 0 16rpx;
+    border-top: 1rpx solid var(--line);
+}
+
+.bc-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 24rpx 12rpx;
+}
+
+.bc-label {
+    font-size: 18rpx;
+    color: var(--ink3);
+    letter-spacing: 1rpx;
+}
+
+.bc-more {
+    font-size: 18rpx;
+    color: var(--accent);
+}
+
+.bc-scroll {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    white-space: nowrap;
+}
+
+.bc-pill {
+    flex: none;
+    width: 168rpx;
+    margin-left: 14rpx;
+    padding: 14rpx 18rpx 16rpx;
+    border-radius: 20rpx;
+    background: var(--track);
+    box-sizing: border-box;
+}
+
+.bc-pill:first-child {
+    margin-left: 24rpx;
+}
+
+.bc-title {
+    font-size: 19rpx;
+    color: var(--ink2);
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.bc-num-row {
+    display: flex;
+    align-items: baseline;
+    gap: 4rpx;
+    margin-top: 6rpx;
+}
+
+.bc-num {
+    font-size: 42rpx;
+    font-weight: 700;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+}
+
+.bc-unit {
+    font-size: 17rpx;
+    color: var(--ink3);
+}
+
+.bc-pill.is-add {
+    width: 76rpx;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 24rpx;
+}
+
+.bc-add {
+    font-size: 34rpx;
+    color: var(--ink3);
+    line-height: 1;
+}
+
+.board-cd-empty {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16rpx;
+    padding: 20rpx 24rpx;
+    border-top: 1rpx solid var(--line);
+}
+
+.bce-text {
+    flex: 1;
+    font-size: 19rpx;
+    color: var(--ink3);
+    line-height: 1.5;
+}
+
+.bce-add {
+    font-size: 20rpx;
+    color: var(--accent);
+    flex: none;
+}
+
+/* 长期目标 */
+
+.board-lg {
+    display: flex;
+    align-items: center;
+    gap: 20rpx;
+    padding: 20rpx 24rpx 22rpx;
+    border-top: 1rpx solid var(--line);
+}
+
+.lg-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.lg-title-row {
+    display: flex;
+    align-items: center;
+    gap: 10rpx;
+}
+
+.lg-label {
+    font-size: 17rpx;
+    color: var(--ink3);
+    background: var(--track);
+    padding: 3rpx 10rpx;
+    border-radius: 999rpx;
+    flex: none;
+    letter-spacing: 1rpx;
+}
+
+.lg-title {
+    font-size: 24rpx;
+    font-weight: 600;
+    color: var(--ink);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.lg-track {
+    height: 6rpx;
+    border-radius: 999rpx;
+    background: var(--track);
+    overflow: hidden;
+    margin-top: 14rpx;
+}
+
+.lg-fill {
+    height: 100%;
+    background: #7E63E8;
+    border-radius: 999rpx;
+    transition: width 0.3s ease;
+}
+
+.lg-sub {
+    font-size: 17rpx;
+    color: var(--ink3);
+    margin-top: 8rpx;
+    display: block;
+}
+
+.lg-right {
+    text-align: right;
+    flex: none;
+}
+
+.lg-days {
+    font-size: 24rpx;
+    font-weight: 700;
+    color: #7E63E8;
+    display: block;
+}
+
+.lg-days.is-over {
+    color: #C9564F;
+}
+
+.lg-date {
+    font-size: 17rpx;
+    color: var(--ink3);
+    margin-top: 5rpx;
+    display: block;
+}
+
+/* ---------- 这周课表（大学及以上） ---------- */
+
+.tt {
+    margin-top: 20rpx;
+    overflow: hidden;
+}
+
+.tt-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16rpx;
+    padding: 22rpx 24rpx;
+}
+
+.tt-head-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.tt-title {
+    font-size: 24rpx;
+    font-weight: 700;
+    color: var(--ink);
+    display: block;
+    letter-spacing: 1rpx;
+}
+
+.tt-sub {
+    font-size: 18rpx;
+    color: var(--ink3);
+    display: block;
+    margin-top: 5rpx;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.tt-actions {
+    display: flex;
+    align-items: center;
+    gap: 14rpx;
+    flex: none;
+}
+
+.tt-import {
+    font-size: 19rpx;
+    color: #FFFFFF;
+    background: var(--accent);
+    padding: 8rpx 20rpx;
+    border-radius: 999rpx;
+}
+
+.tt-toggle {
+    font-size: 19rpx;
+    color: var(--ink3);
+}
+
+.tt-week {
+    display: flex;
+    padding: 0 12rpx 6rpx;
+}
+
+.tt-label-col {
+    width: 40rpx;
+    flex: none;
+    position: relative;
+}
+
+.tt-day {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4rpx;
+    padding: 6rpx 0;
+    border-radius: 10rpx;
+}
+
+.tt-day-name {
+    font-size: 19rpx;
+    color: var(--ink2);
+}
+
+.tt-day.is-weekend .tt-day-name {
+    color: var(--ink3);
+}
+
+.tt-day.is-today {
+    background: var(--accent-soft);
+}
+
+.tt-day.is-today .tt-day-name {
+    color: var(--accent);
+    font-weight: 700;
+}
+
+.tt-day-dot {
+    width: 8rpx;
+    height: 8rpx;
+    border-radius: 50%;
+    background: var(--ink3);
+    opacity: 0.45;
+}
+
+.tt-day.is-today .tt-day-dot {
+    background: var(--accent);
+    opacity: 1;
+}
+
+.tt-body {
+    display: flex;
+    position: relative;
+    padding: 0 12rpx;
+    margin-bottom: 18rpx;
+}
+
+.tt-period {
+    position: absolute;
+    left: 0;
+    width: 40rpx;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.tt-period-num {
+    font-size: 16rpx;
+    color: var(--ink3);
+    font-variant-numeric: tabular-nums;
+}
+
+.tt-col {
+    flex: 1;
+    min-width: 0;
+    position: relative;
+    border-radius: 10rpx;
+}
+
+.tt-col.is-today {
+    background: rgba(242, 112, 63, 0.05);
+}
+
+.tt-line {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 0;
+    border-top: 1rpx solid var(--line);
+    opacity: 0.7;
+}
+
+.tt-block {
+    position: absolute;
+    left: 2rpx;
+    right: 2rpx;
+    border-radius: 10rpx;
+    border-left: 4rpx solid;
+    padding: 5rpx 5rpx 4rpx;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+.tt-block-title {
+    font-size: 16rpx;
+    font-weight: 600;
+    line-height: 1.2;
+    display: block;
+    word-break: break-all;
+}
+
+.tt-block-place {
+    font-size: 14rpx;
+    color: var(--ink3);
+    display: block;
+    line-height: 1.2;
+    margin-top: 2rpx;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.tt-empty {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16rpx;
+    padding: 0 24rpx 24rpx;
+}
+
+.tt-empty-text {
+    flex: 1;
+    font-size: 20rpx;
+    color: var(--ink3);
+    line-height: 1.5;
+}
+
+.tt-empty-add {
+    font-size: 20rpx;
+    color: var(--accent);
+    flex: none;
+}
+
+/* ---------- 提醒条 ---------- */
+
+.remind {
+    margin-top: 20rpx;
+    display: flex;
+    align-items: center;
+    gap: 14rpx;
+    padding: 20rpx 24rpx;
+    border-radius: 24rpx;
+    background: var(--accent-soft);
+}
+
+.remind-dot {
+    width: 12rpx;
+    height: 12rpx;
+    border-radius: 50%;
+    background: var(--accent);
+    flex: none;
+}
+
+.remind-text {
+    flex: 1;
+    font-size: 24rpx;
+    color: var(--accent);
+}
+
+.remind-close {
+    font-size: 21rpx;
+    color: var(--accent);
+    opacity: 0.75;
+    flex: none;
+}
+
+/* ---------- 概览 ---------- */
+
+.hero {
+    margin-top: 20rpx;
+    padding: 30rpx 32rpx 24rpx;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+}
+
+.hero-main {
+    flex: 1;
+    min-width: 0;
+}
+
+.hero-num-row {
+    display: flex;
+    align-items: baseline;
+}
+
+.hero-num {
+    font-size: 66rpx;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -2rpx;
+    color: var(--ink);
+}
+
+.hero-total {
+    font-size: 26rpx;
+    color: var(--ink3);
+    margin-left: 10rpx;
+}
+
+.hero-label {
+    display: block;
+    font-size: 21rpx;
+    color: var(--ink3);
+    margin-top: 12rpx;
+}
+
+.hero-side {
+    width: 176rpx;
+    text-align: right;
+    flex: none;
+}
+
+.hero-pct {
+    font-size: 30rpx;
+    font-weight: 600;
+    color: var(--accent);
+}
+
+.hero-track {
+    height: 8rpx;
+    border-radius: 999rpx;
+    background: var(--track);
+    margin-top: 12rpx;
+    overflow: hidden;
+}
+
+.hero-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 999rpx;
+    transition: width 0.32s ease;
+}
+
+.hero-cats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20rpx 26rpx;
+    width: 100%;
+    margin-top: 26rpx;
+    padding-top: 22rpx;
+    border-top: 1rpx solid var(--line);
+}
+
+.hero-cat {
+    display: flex;
+    align-items: center;
+    gap: 8rpx;
+}
+
+.hero-dot {
+    width: 10rpx;
+    height: 10rpx;
+    border-radius: 50%;
+}
+
+.hero-cat-text {
+    font-size: 21rpx;
+    color: var(--ink2);
+}
+
+.hero-loop {
+    display: block;
+    width: 100%;
+    margin-top: 18rpx;
+    padding-top: 16rpx;
+    border-top: 1rpx solid var(--line);
+    font-size: 20rpx;
+    color: var(--ink3);
+    line-height: 1.6;
+}
+
+/* ---------- 工具栏 ---------- */
+
+.toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 26rpx 0 6rpx;
+}
+
+.filters {
+    display: flex;
+    gap: 6rpx;
+    background: var(--card);
+    padding: 6rpx;
+    border-radius: 999rpx;
+    border: 1rpx solid var(--line);
+    box-shadow: var(--shadow);
+}
+
+.filter {
+    padding: 10rpx 26rpx;
+    border-radius: 999rpx;
+    font-size: 21rpx;
+    color: var(--ink3);
+    transition: all 0.16s ease;
+}
+
+.filter.is-on {
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-weight: 600;
+}
+
+.jump-now {
+    font-size: 21rpx;
+    color: var(--accent);
+    padding: 8rpx 0 8rpx 24rpx;
+}
+
+/* ---------- 时间轴 ---------- */
+
+.tl {
+    padding-top: 10rpx;
+}
+
+.tl-row {
+    display: flex;
+    align-items: stretch;
+}
+
+.tl-time {
+    width: 112rpx;
+    flex: none;
+    padding-top: 26rpx;
+    padding-right: 14rpx;
+    text-align: right;
+}
+
+.tl-time-text {
+    font-size: 20rpx;
+    color: var(--ink3);
+    letter-spacing: 0.5rpx;
+}
+
+.tl-rail {
+    width: 34rpx;
+    flex: none;
+    position: relative;
+}
+
+.tl-rail::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 2rpx;
+    margin-left: -1rpx;
+    background: var(--line);
+}
+
+.tl-dot {
+    position: absolute;
+    left: 50%;
+    top: 32rpx;
+    width: 12rpx;
+    height: 12rpx;
+    margin-left: -6rpx;
+    border-radius: 50%;
+    background: var(--bg1);
+    border: 3rpx solid var(--ink3);
+    box-sizing: border-box;
+    opacity: 0.7;
+}
+
+.tl-body {
+    flex: 1;
+    min-width: 0;
+    padding: 10rpx 0 10rpx 16rpx;
+}
+
+/* 空档 */
+
+.tl-row.gap .tl-body {
+    padding: 4rpx 0;
+}
+
+.tl-row.gap .tl-time {
+    padding-top: 22rpx;
+}
+
+.tl-row.gap .tl-time-text {
+    font-size: 19rpx;
+    opacity: 0.75;
+}
+
+.tl-row.gap .tl-dot {
+    top: 30rpx;
+    width: 8rpx;
+    height: 8rpx;
+    margin-left: -4rpx;
+    background: var(--ink3);
+    border: none;
+    opacity: 0.28;
+}
+
+.tl-gap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 62rpx;
+    padding: 0 20rpx;
+    border-radius: 18rpx;
+    border: 2rpx dashed var(--line);
+}
+
+.tl-gap-text {
+    font-size: 20rpx;
+    color: var(--ink3);
+}
+
+.tl-gap-add {
+    font-size: 19rpx;
+    color: var(--accent);
+    opacity: 0.85;
+}
+
+/* 现在 */
+
+.tl-row.is-now .tl-time-text {
+    color: var(--accent);
+    font-weight: 700;
+}
+
+.tl-row.is-now .tl-dot {
+    background: var(--accent);
+    border-color: var(--accent);
+    opacity: 1;
+    box-shadow: 0 0 0 6rpx var(--accent-soft);
+}
+
+.tl-row.gap.is-now .tl-gap {
+    border-color: var(--accent);
+    border-style: solid;
+}
+
+.tl-row.gap.is-now .tl-gap-text {
+    color: var(--accent);
+}
+
+/* ---------- 事项卡 ---------- */
+
+.tcard {
+    display: flex;
+    align-items: center;
+    background: var(--card);
+    border-radius: 24rpx;
+    margin-bottom: 12rpx;
+    padding: 18rpx 18rpx 18rpx 0;
+    box-shadow: var(--shadow);
+    border: 1rpx solid var(--line);
+    position: relative;
+    overflow: hidden;
+}
+
+.tcard.done {
+    opacity: 0.58;
+}
+
+.tcard.missed {
+    opacity: 0.82;
+}
+
+.tcard.missed .tcard-title {
+    color: var(--ink2);
+}
+
+.tcard.is-loop {
+    border-style: dashed;
+}
+
+.tcard-bar {
+    width: 6rpx;
+    align-self: stretch;
+    border-radius: 0 6rpx 6rpx 0;
+    margin-right: 18rpx;
+    flex: none;
+    opacity: 0.92;
+}
+
+.tcard-main {
+    flex: 1;
+    min-width: 0;
+}
+
+.tcard-head {
+    display: flex;
+    align-items: center;
+    gap: 10rpx;
+}
+
+.tcard-title {
+    font-size: 28rpx;
+    font-weight: 600;
+    color: var(--ink);
+    max-width: 300rpx;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.tcard-cat {
+    font-size: 17rpx;
+    padding: 3rpx 10rpx;
+    border-radius: 999rpx;
+    flex: none;
+}
+
+.tcard-count {
+    font-size: 18rpx;
+    color: var(--ink3);
+    flex: none;
+}
+
+.tcard-meta {
+    display: flex;
+    align-items: center;
+    gap: 8rpx;
+    margin-top: 8rpx;
+}
+
+.tcard-time,
+.tcard-sep {
+    font-size: 20rpx;
+    color: var(--ink3);
+}
+
+.tcard-place {
+    font-size: 20rpx;
+    color: var(--ink3);
+    max-width: 200rpx;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.tcard-status {
+    font-size: 20rpx;
+    color: var(--ink2);
+}
+
+.tcard.doing .tcard-status {
+    color: var(--accent);
+    font-weight: 600;
+}
+
+.tcard.missed .tcard-status {
+    color: #C9564F;
+}
+
+.check {
+    width: 50rpx;
+    height: 50rpx;
+    border-radius: 50%;
+    border: 3rpx solid var(--ink3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: 12rpx;
+    flex: none;
+    transition: all 0.18s ease;
+}
+
+.check-tick {
+    width: 11rpx;
+    height: 21rpx;
+    border-right: 4rpx solid #FFFFFF;
+    border-bottom: 4rpx solid #FFFFFF;
+    transform: rotate(45deg) translate(-2rpx, -2rpx);
+    opacity: 0;
+}
+
+.check.is-done .check-tick {
+    opacity: 1;
+}
+
+.tcard-plus {
+    width: 50rpx;
+    height: 50rpx;
+    border-radius: 50%;
+    background: var(--track);
+    color: var(--ink2);
+    font-size: 32rpx;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-bottom: 4rpx;
+    margin-left: 12rpx;
+    flex: none;
+}
+
+.tcard-plus.is-due {
+    background: var(--accent);
+    color: #FFFFFF;
+    box-shadow: 0 8rpx 20rpx rgba(0, 0, 0, 0.14);
+}
+
+/* ---------- 空态 / 页脚 ---------- */
+
+.empty {
+    margin-top: 30rpx;
+    padding: 52rpx 40rpx;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16rpx;
+}
+
+.empty-title {
+    font-size: 28rpx;
+    font-weight: 600;
+    color: var(--ink2);
+}
+
+.empty-desc {
+    font-size: 23rpx;
+    color: var(--ink3);
+    text-align: center;
+    line-height: 1.7;
+}
+
+.foot-note {
+    text-align: center;
+    font-size: 20rpx;
+    color: var(--ink3);
+    padding: 34rpx 0 10rpx;
+    opacity: 0.75;
+}
+
+/* ---------- 新建按钮 ---------- */
+
+.fab {
+    position: fixed;
+    right: 40rpx;
+    bottom: calc(142rpx + env(safe-area-inset-bottom));
+    width: 104rpx;
+    height: 104rpx;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 16rpx 36rpx rgba(0, 0, 0, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 20;
+}
+
+.fab-plus {
+    width: 36rpx;
+    height: 4rpx;
+    background: #FFFFFF;
+    border-radius: 4rpx;
+    position: relative;
+}
+
+.fab-plus::after {
+    content: '';
+    position: absolute;
+    left: 16rpx;
+    top: -16rpx;
+    width: 4rpx;
+    height: 36rpx;
+    background: #FFFFFF;
+    border-radius: 4rpx;
+}
+
+/* ---------- 身份选择 ---------- */
+
+.welcome {
+    position: relative;
+    z-index: 2;
+    min-height: 100vh;
+    padding: 0 44rpx calc(80rpx + env(safe-area-inset-bottom));
+}
+
+.welcome-body {
+    padding-top: 100rpx;
+    display: flex;
+    flex-direction: column;
+}
+
+.brand {
+    font-size: 23rpx;
+    letter-spacing: 6rpx;
+    color: var(--accent);
+    font-weight: 600;
+}
+
+.welcome-title {
+    font-size: 56rpx;
+    font-weight: 700;
+    color: var(--ink);
+    margin-top: 26rpx;
+    letter-spacing: 1rpx;
+    line-height: 1.2;
+}
+
+.welcome-desc {
+    font-size: 25rpx;
+    color: var(--ink2);
+    line-height: 1.8;
+    margin-top: 22rpx;
+}
+
+.stage-list {
+    margin-top: 50rpx;
+    display: flex;
+    flex-direction: column;
+    gap: 18rpx;
+}
+
+.stage-card {
+    display: flex;
+    align-items: center;
+    gap: 22rpx;
+    padding: 26rpx 26rpx;
+    background: var(--card);
+    border-radius: 30rpx;
+    box-shadow: var(--shadow);
+}
+
+.stage-badge {
+    width: 76rpx;
+    height: 76rpx;
+    border-radius: 24rpx;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 32rpx;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+}
+
+.stage-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.stage-name-row {
+    display: flex;
+    align-items: center;
+    gap: 12rpx;
+}
+
+.stage-name {
+    font-size: 30rpx;
+    font-weight: 600;
+    color: var(--ink);
+}
+
+.stage-tag {
+    font-size: 18rpx;
+    color: var(--ink3);
+}
+
+.stage-intro {
+    display: block;
+    font-size: 21rpx;
+    color: var(--ink3);
+    margin-top: 8rpx;
+    line-height: 1.5;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.stage-arrow {
+    font-size: 34rpx;
+    color: var(--ink3);
+    flex: none;
+}
+
+.welcome-foot {
+    margin-top: 46rpx;
+    font-size: 20rpx;
+    color: var(--ink3);
+    text-align: center;
+}
+
+/* ================= 皮肤：同一套组件，六种长相 ================= */
+
+.page .card {
+    border-radius: var(--radius, 32rpx);
+}
+
+.page .tcard {
+    border-radius: calc(var(--radius, 32rpx) - 10rpx);
+}
+
+/* 小学生：更大更圆，字也大一点 */
+.arch-kid .nav-title {
+    font-size: 38rpx;
+}
+
+.arch-kid .tcard-title,
+.arch-kid .kid-title {
+    font-size: 30rpx;
+}
+
+.arch-kid .card {
+    box-shadow: 0 12rpx 34rpx rgba(120, 84, 62, 0.1);
+}
+
+/* 高中生：去掉装饰，压紧 */
+.arch-exam .card {
+    box-shadow: none;
+    border: 1rpx solid var(--line);
+}
+
+.arch-exam .week-item {
+    padding: 10rpx 0;
+}
+
+.arch-exam .hero-num {
+    font-size: 56rpx;
+}
+
+.arch-exam .tcard {
+    padding-top: 14rpx;
+    padding-bottom: 14rpx;
+}
+
+.arch-exam .tcard-bar {
+    width: 4rpx;
+}
+
+/* 上班族：更硬朗 */
+.arch-work .card {
+    box-shadow: 0 6rpx 18rpx rgba(120, 84, 62, 0.07);
+}
+
+/* ================= 小学生：星星罐 ================= */
+
+.stars {
+    margin-top: var(--gap, 20rpx);
+    padding: 24rpx 26rpx 22rpx;
+}
+
+.stars-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+}
+
+.stars-title {
+    font-size: 25rpx;
+    font-weight: 700;
+    color: var(--ink);
+}
+
+.stars-num {
+    font-size: 22rpx;
+    color: var(--accent);
+    font-weight: 700;
+}
+
+.stars-jar {
+    display: flex;
+    gap: 10rpx;
+    flex-wrap: wrap;
+    margin-top: 16rpx;
+}
+
+.star {
+    font-size: 40rpx;
+    line-height: 1;
+    color: var(--track);
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.star.is-on {
+    color: #F2B33F;
+    transform: scale(1.06);
+}
+
+.stars-cheer {
+    display: block;
+    font-size: 20rpx;
+    color: var(--ink3);
+    margin-top: 14rpx;
+}
+
+/* ================= 小学生：三段式 ================= */
+
+.seg {
+    margin-top: var(--gap, 20rpx);
+}
+
+.seg-head {
+    display: flex;
+    align-items: baseline;
+    gap: 12rpx;
+    padding: 0 8rpx 12rpx;
+}
+
+.seg-name {
+    font-size: 26rpx;
+    font-weight: 700;
+    color: var(--ink);
+}
+
+.seg-hint {
+    font-size: 18rpx;
+    color: var(--ink3);
+    flex: 1;
+}
+
+.seg-done {
+    font-size: 19rpx;
+    color: var(--ink3);
+}
+
+.seg-done.is-all {
+    color: #2FA87E;
+    font-weight: 600;
+}
+
+.kid-row {
+    display: flex;
+    align-items: center;
+    gap: 18rpx;
+    background: var(--card);
+    border-radius: calc(var(--radius, 32rpx) - 6rpx);
+    padding: 24rpx 24rpx;
+    margin-bottom: 12rpx;
+    box-shadow: var(--shadow);
+    border: 1rpx solid var(--line);
+}
+
+.kid-check {
+    width: 46rpx;
+    height: 46rpx;
+    border-radius: 50%;
+    border: 4rpx solid;
+    flex: none;
+    position: relative;
+}
+
+.kid-check.is-on::after {
+    content: '';
+    position: absolute;
+    left: 13rpx;
+    top: 6rpx;
+    width: 10rpx;
+    height: 20rpx;
+    border-right: 4rpx solid #FFFFFF;
+    border-bottom: 4rpx solid #FFFFFF;
+    transform: rotate(45deg);
+}
+
+.kid-title {
+    flex: 1;
+    min-width: 0;
+    font-size: 28rpx;
+    color: var(--ink);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.kid-row.is-done .kid-title {
+    color: var(--ink3);
+    text-decoration: line-through;
+}
+
+.kid-time {
+    flex: none;
+    font-size: 19rpx;
+    color: var(--ink3);
+}
+
+.kid-empty {
+    display: block;
+    font-size: 20rpx;
+    color: var(--ink3);
+    padding: 16rpx 24rpx;
+    background: var(--card);
+    border-radius: calc(var(--radius, 32rpx) - 6rpx);
+    border: 1rpx dashed var(--line);
+}
+
+/* ================= 高中生：考试倒计时 ================= */
+
+.exam {
+    margin-top: var(--gap, 20rpx);
+    padding: 26rpx 26rpx;
+    display: flex;
+    align-items: center;
+    gap: 24rpx;
+}
+
+.exam-left {
+    flex: none;
+}
+
+.exam-label {
+    display: block;
+    font-size: 17rpx;
+    color: var(--ink3);
+    letter-spacing: 1rpx;
+}
+
+.exam-num-row {
+    display: flex;
+    align-items: baseline;
+    gap: 6rpx;
+    margin-top: 6rpx;
+}
+
+.exam-num {
+    font-size: 92rpx;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--accent);
+    letter-spacing: -3rpx;
+    font-variant-numeric: tabular-nums;
+}
+
+.exam-unit {
+    font-size: 22rpx;
+    color: var(--ink3);
+    font-weight: 600;
+}
+
+.exam-right {
+    flex: 1;
+    min-width: 0;
+}
+
+.exam-today {
+    display: block;
+    font-size: 21rpx;
+    color: var(--ink2);
+    font-weight: 600;
+}
+
+.exam-track {
+    height: 6rpx;
+    border-radius: 999rpx;
+    background: var(--track);
+    overflow: hidden;
+    margin-top: 12rpx;
+}
+
+.exam-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 999rpx;
+}
+
+.exam-left-text {
+    display: block;
+    font-size: 18rpx;
+    color: var(--ink3);
+    margin-top: 8rpx;
+}
+
+.exam-empty {
+    font-size: 21rpx;
+    color: var(--ink3);
+    line-height: 1.6;
+}
+
+/* ================= 初中生：学科分栏 ================= */
+
+.subs {
+    margin-top: var(--gap, 20rpx);
+    padding: 22rpx 24rpx 12rpx;
+}
+
+.subs-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding-bottom: 14rpx;
+}
+
+.subs-title {
+    font-size: 24rpx;
+    font-weight: 700;
+    color: var(--ink);
+}
+
+.subs-hint {
+    font-size: 19rpx;
+    color: var(--ink3);
+}
+
+.sub {
+    padding: 12rpx 0 16rpx;
+    border-top: 1rpx solid var(--line);
+}
+
+.sub-top {
+    display: flex;
+    align-items: center;
+    gap: 12rpx;
+}
+
+.sub-dot {
+    width: 10rpx;
+    height: 10rpx;
+    border-radius: 50%;
+    flex: none;
+}
+
+.sub-name {
+    flex: 1;
+    font-size: 22rpx;
+    color: var(--ink);
+}
+
+.sub-count {
+    font-size: 19rpx;
+    color: var(--ink3);
+    font-variant-numeric: tabular-nums;
+}
+
+.sub-track {
+    height: 6rpx;
+    border-radius: 999rpx;
+    background: var(--track);
+    overflow: hidden;
+    margin-top: 10rpx;
+}
+
+.sub-fill {
+    height: 100%;
+    border-radius: 999rpx;
+    transition: width 0.3s ease;
+}
+
+/* ================= 上班族：交付三件事 ================= */
+
+.deliver {
+    margin-top: var(--gap, 20rpx);
+    padding: 22rpx 24rpx 18rpx;
+}
+
+.deliver-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding-bottom: 10rpx;
+}
+
+.deliver-title {
+    font-size: 24rpx;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: 1rpx;
+}
+
+.deliver-count {
+    font-size: 19rpx;
+    color: var(--ink3);
+    font-variant-numeric: tabular-nums;
+}
+
+.deliver-row {
+    display: flex;
+    align-items: center;
+    gap: 16rpx;
+    padding: 18rpx 0;
+    border-top: 1rpx solid var(--line);
+}
+
+.deliver-idx {
+    width: 34rpx;
+    font-size: 26rpx;
+    font-weight: 700;
+    text-align: center;
+    flex: none;
+    font-variant-numeric: tabular-nums;
+}
+
+.deliver-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.deliver-name {
+    display: block;
+    font-size: 25rpx;
+    color: var(--ink);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.deliver-time {
+    display: block;
+    font-size: 18rpx;
+    color: var(--ink3);
+    margin-top: 5rpx;
+}
+
+.deliver-check {
+    width: 40rpx;
+    height: 40rpx;
+    border-radius: 12rpx;
+    border: 3rpx solid;
+    flex: none;
+}
+
+.deliver-rest {
+    display: block;
+    font-size: 19rpx;
+    color: var(--ink3);
+    padding-top: 14rpx;
+}
+
+.deliver-rest.is-clear {
+    color: #2FA87E;
+}
+
+/* ================= 自由安排：一件事 ================= */
+
+.focusone {
+    margin-top: var(--gap, 20rpx);
+    padding: 28rpx 26rpx 24rpx;
+    background: var(--accent-soft);
+    border: none;
+}
+
+.fo-label {
+    display: block;
+    font-size: 18rpx;
+    color: var(--accent);
+    font-weight: 600;
+    letter-spacing: 1rpx;
+}
+
+.fo-title {
+    display: block;
+    font-size: 38rpx;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.35;
+    margin-top: 12rpx;
+}
+
+.fo-title.is-empty {
+    color: var(--ink3);
+    font-size: 26rpx;
+    font-weight: 500;
+}
+
+.fo-anchors {
+    display: flex;
+    gap: 14rpx;
+    margin-top: 22rpx;
+}
+
+.fo-anchor {
+    flex: 1;
+    display: flex;
+    align-items: baseline;
+    gap: 10rpx;
+    padding: 12rpx 16rpx;
+    border-radius: 16rpx;
+    background: rgba(255, 255, 255, 0.5);
+}
+
+.fo-anchor-time {
+    font-size: 22rpx;
+    font-weight: 700;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+}
+
+.fo-anchor-name {
+    font-size: 18rpx;
+    color: var(--ink3);
+}
+
+.fo-left {
+    display: block;
+    font-size: 19rpx;
+    color: var(--ink2);
+    margin-top: 16rpx;
+}
+
+/* ================= 大学：七天内截止 ================= */
+
+.ddl {
+    margin-top: var(--gap, 20rpx);
+    padding: 20rpx 24rpx 12rpx;
+}
+
+.ddl-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding-bottom: 10rpx;
+}
+
+.ddl-title {
+    font-size: 23rpx;
+    font-weight: 700;
+    color: var(--ink);
+}
+
+.ddl-more {
+    font-size: 18rpx;
+    color: var(--accent);
+}
+
+.ddl-row {
+    display: flex;
+    align-items: center;
+    gap: 14rpx;
+    padding: 15rpx 0;
+    border-top: 1rpx solid var(--line);
+}
+
+.ddl-dot {
+    width: 8rpx;
+    height: 8rpx;
+    border-radius: 50%;
+    flex: none;
+    opacity: 0.8;
+}
+
+.ddl-name {
+    flex: 1;
+    min-width: 0;
+    font-size: 22rpx;
+    color: var(--ink);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ddl-days {
+    flex: none;
+    font-size: 19rpx;
+    color: var(--ink3);
+}
+
+.ddl-days.is-urgent {
+    color: #C9564F;
+    font-weight: 600;
+}
+
+/* ================= 专注入口 ================= */
+
+.focus-strip {
+    margin-top: var(--gap, 20rpx);
+    padding: 20rpx 24rpx;
+    display: flex;
+    align-items: center;
+    gap: 16rpx;
+}
+
+.fs-left {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: baseline;
+    gap: 14rpx;
+}
+
+.fs-title {
+    font-size: 23rpx;
+    font-weight: 700;
+    color: var(--accent);
+    flex: none;
+}
+
+.fs-desc {
+    font-size: 19rpx;
+    color: var(--ink3);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.fs-arrow {
+    font-size: 28rpx;
+    color: var(--ink3);
+    flex: none;
+}
+
+/* 收起版块时留的入口 */
+.stage-line {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16rpx 10rpx 4rpx;
+}
+
+.sl-text {
+    font-size: 20rpx;
+    color: var(--ink3);
+}
+
+.sl-arrow {
+    font-size: 24rpx;
+    color: var(--ink3);
+}
+
+/* ============ 上班族·轮班 ============ */
+.shift {
+    margin-top: var(--gap, 20rpx);
+    padding: 22rpx 24rpx 20rpx;
+}
+
+.shift-top {
+    display: flex;
+    align-items: center;
+    gap: 18rpx;
+}
+
+.shift-badge {
+    width: 84rpx;
+    height: 84rpx;
+    border-radius: 22rpx;
+    background: var(--accent);
+    color: #fff;
+    font-size: 40rpx;
+    font-weight: 700;
+    line-height: 84rpx;
+    text-align: center;
+    flex: none;
+}
+
+.shift-badge.is-off {
+    background: var(--track);
+    color: var(--ink3);
+}
+
+.shift-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.shift-name {
+    display: block;
+    font-size: 30rpx;
+    font-weight: 700;
+    color: var(--ink);
+}
+
+.shift-time {
+    display: block;
+    margin-top: 4rpx;
+    font-size: 20rpx;
+    color: var(--ink3);
+    font-variant-numeric: tabular-nums;
+}
+
+.shift-hours {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    flex: none;
+}
+
+.shift-hours-num {
+    font-size: 36rpx;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+}
+
+.shift-hours-unit {
+    margin-top: 4rpx;
+    font-size: 17rpx;
+    color: var(--ink3);
+}
+
+.shift-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12rpx;
+    margin: 16rpx 0 6rpx;
+}
+
+.shift-meta-item {
+    padding: 6rpx 16rpx;
+    border-radius: 999rpx;
+    background: var(--track);
+    font-size: 18rpx;
+    color: var(--ink2);
+}
+
+.shift-meta-item.is-warn {
+    background: rgba(242, 112, 63, 0.14);
+    color: var(--accent);
+    font-weight: 600;
+}
+
+.shift-row {
+    display: flex;
+    align-items: baseline;
+    gap: 16rpx;
+    padding: 16rpx 0;
+    border-top: 1rpx solid var(--line);
+}
+
+.shift-row.is-done {
+    opacity: 0.45;
+}
+
+.shift-row-time {
+    width: 148rpx;
+    flex: none;
+    font-size: 19rpx;
+    color: var(--ink3);
+    font-variant-numeric: tabular-nums;
+}
+
+.shift-row-name {
+    flex: 1;
+    min-width: 0;
+    font-size: 25rpx;
+    color: var(--ink);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.shift-empty,
+.shift-next {
+    display: block;
+    padding-top: 14rpx;
+    border-top: 1rpx solid var(--line);
+    font-size: 19rpx;
+    color: var(--ink3);
+}
+
+.shift-next {
+    border-top: none;
+    padding-top: 6rpx;
+}
+
+/* ============ 上班族·教师 ============ */
+.teach {
+    margin-top: var(--gap, 20rpx);
+    padding: 22rpx 24rpx 18rpx;
+}
+
+.teach-head {
+    padding-bottom: 12rpx;
+}
+
+.teach-num-row {
+    display: flex;
+    align-items: baseline;
+    gap: 8rpx;
+}
+
+.teach-num {
+    font-size: 76rpx;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--accent);
+    letter-spacing: -2rpx;
+    font-variant-numeric: tabular-nums;
+}
+
+.teach-unit {
+    font-size: 24rpx;
+    color: var(--ink2);
+}
+
+.teach-next {
+    display: block;
+    margin-top: 6rpx;
+    font-size: 20rpx;
+    color: var(--ink3);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.teach-row {
+    display: flex;
+    align-items: center;
+    gap: 16rpx;
+    padding: 16rpx 0;
+    border-top: 1rpx solid var(--line);
+}
+
+.teach-time {
+    width: 150rpx;
+    flex: none;
+    font-size: 19rpx;
+    color: var(--ink3);
+    font-variant-numeric: tabular-nums;
+}
+
+.teach-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.teach-title {
+    display: block;
+    font-size: 25rpx;
+    color: var(--ink);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.teach-place {
+    display: block;
+    margin-top: 2rpx;
+    font-size: 18rpx;
+    color: var(--ink3);
+}
+
+.teach-foot {
+    display: flex;
+    gap: 24rpx;
+    padding-top: 14rpx;
+    border-top: 1rpx solid var(--line);
+}
+
+.teach-foot-item {
+    font-size: 19rpx;
+    color: var(--ink2);
+}
+
+/* ============ 上班族·销售外勤 ============ */
+.sales {
+    margin-top: var(--gap, 20rpx);
+    padding: 22rpx 24rpx 20rpx;
+}
+
+.sales-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+}
+
+.sales-label {
+    font-size: 22rpx;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: 1rpx;
+}
+
+.sales-count {
+    font-size: 54rpx;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+}
+
+.sales-target {
+    font-size: 24rpx;
+    font-weight: 500;
+    color: var(--ink3);
+}
+
+.sales-track {
+    height: 14rpx;
+    margin: 16rpx 0 12rpx;
+    border-radius: 999rpx;
+    background: var(--track);
+    overflow: hidden;
+}
+
+.sales-fill {
+    height: 100%;
+    border-radius: 999rpx;
+    background: var(--accent);
+    transition: width 0.3s ease;
+}
+
+.sales-left {
+    font-size: 20rpx;
+    color: var(--ink3);
+}
+
+.sales-left.is-done {
+    color: var(--accent);
+    font-weight: 600;
+}
+
+/* ============ 动效层：让页面活一点，但不闹 ============ */
+
+/* 入场错峰由 app.wxss 的 .layer > view 统管，这里只留页面自己的动效 */
+
+/* 所有进度条统一从左长出来 */
+.hero-fill,
+.week-dot-fill,
+.exam-fill,
+.sub-fill,
+.sales-fill,
+.bar-fill {
+    transform-origin: left center;
+    animation: growX 0.72s cubic-bezier(0.22, 0.68, 0.36, 1) both;
+}
+
+/* 「现在」这一格的光点会呼吸 */
+@keyframes nowPulse {
+    0% {
+        box-shadow: 0 0 0 5rpx var(--accent-soft);
+    }
+    60% {
+        box-shadow: 0 0 0 16rpx transparent;
+    }
+    100% {
+        box-shadow: 0 0 0 5rpx var(--accent-soft);
+    }
+}
+
+.tl-row.is-now .tl-dot {
+    animation: nowPulse 2.4s ease-out infinite;
+}
+
+/* 勾上那一下，圆圈弹一下 */
+@keyframes checkPop {
+    0% {
+        transform: scale(0.62);
+    }
+    62% {
+        transform: scale(1.14);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+.check.is-done {
+    animation: checkPop 0.34s cubic-bezier(0.2, 1.6, 0.45, 1);
+}
+
+.kid-check.is-on {
+    animation: checkPop 0.34s cubic-bezier(0.2, 1.6, 0.45, 1);
+}
+
+/* 星星一颗一颗掉进罐子 */
+@keyframes starIn {
+    0% {
+        opacity: 0;
+        transform: translateY(-14rpx) scale(0.4) rotate(-18deg);
+    }
+    70% {
+        transform: translateY(0) scale(1.16) rotate(4deg);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1) rotate(0deg);
+    }
+}
+
+.stars-jar .star.is-on {
+    animation: starIn 0.54s cubic-bezier(0.2, 1.5, 0.5, 1) backwards;
+}
+
+.stars-jar .star:nth-child(1).is-on { animation-delay: 0s; }
+.stars-jar .star:nth-child(2).is-on { animation-delay: 0.05s; }
+.stars-jar .star:nth-child(3).is-on { animation-delay: 0.1s; }
+.stars-jar .star:nth-child(4).is-on { animation-delay: 0.15s; }
+.stars-jar .star:nth-child(5).is-on { animation-delay: 0.2s; }
+.stars-jar .star:nth-child(6).is-on { animation-delay: 0.25s; }
+.stars-jar .star:nth-child(7).is-on { animation-delay: 0.3s; }
+.stars-jar .star:nth-child(8).is-on { animation-delay: 0.35s; }
+
+/* 刚打卡的那一条，整行轻轻一顿 */
+@keyframes bump {
+    0% {
+        transform: scale(1);
+    }
+    42% {
+        transform: scale(0.972);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+.tcard.is-pop,
+.kid-row.is-pop,
+.deliver-row.is-pop {
+    animation: bump 0.32s ease;
+}
+
+/* 新建按钮慢慢浮着 */
+@keyframes fabFloat {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-7rpx);
+    }
+}
+
+.fab {
+    animation: fabFloat 3.8s ease-in-out infinite;
+}
+
+/* 按下回弹的过渡 */
+.tcard,
+.week-item,
+.filter,
+.stage-card,
+.kid-row,
+.ddl-row,
+.shift-row,
+.teach-row,
+.deliver-row,
+.focus-strip,
+.jump-now,
+.back-today,
+.avatar {
+    transition: transform 0.16s ease, opacity 0.16s ease;
+}
+
+/* 选身份那页也错峰出现 */
+.welcome .stage-card {
+    animation: rise 0.48s cubic-bezier(0.22, 0.68, 0.36, 1) backwards;
+}
+
+.welcome .stage-card:nth-child(1) { animation-delay: 0.03s; }
+.welcome .stage-card:nth-child(2) { animation-delay: 0.09s; }
+.welcome .stage-card:nth-child(3) { animation-delay: 0.15s; }
+.welcome .stage-card:nth-child(4) { animation-delay: 0.21s; }
+.welcome .stage-card:nth-child(5) { animation-delay: 0.27s; }
+.welcome .stage-card:nth-child(6) { animation-delay: 0.33s; }
+
+.welcome .brand {
+    animation: rise 0.4s cubic-bezier(0.22, 0.68, 0.36, 1) backwards;
+}
+
+/* 切日期 / 换筛选：日期和数字轻轻换一下，给出「已经换了」的反馈 */
+@keyframes swapIn {
+    from {
+        opacity: 0;
+        transform: translateY(10rpx);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 只动嵌套元素：它们身上没有常驻的入场动画，重播才干净 */
+.layer.is-swap .nav-title,
+.layer.is-swap .hero-num,
+.layer.is-swap .stars-num,
+.layer.is-swap .exam-num,
+.layer.is-swap .sales-count,
+.layer.is-swap .teach-num {
+    animation: swapIn 0.32s cubic-bezier(0.22, 0.68, 0.36, 1) both;
+}
+
+/* ============ 重叠时间段：并行泳道 ============ */
+
+/* 一组并行的事，横向等分；不并行时就是原来的一整行 */
+.tl-group {
+    min-width: 0;
+}
+
+.tl-lanes {
+    display: flex;
+    align-items: stretch;
+    gap: 10rpx;
+}
+
+.tl-lanes > .tcard {
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+/* 挤成一半宽之后的紧凑版：分类、地点先让位，留标题和时间 */
+.tcard.is-narrow {
+    padding: 14rpx 12rpx 14rpx 0;
+    border-radius: 18rpx;
+}
+
+.tcard.is-narrow .tcard-bar {
+    width: 5rpx;
+    margin-right: 10rpx;
+}
+
+.tcard.is-narrow .tcard-head {
+    gap: 6rpx;
+}
+
+.tcard.is-narrow .tcard-title {
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: none;
+    font-size: 24rpx;
+}
+
+.tcard.is-narrow .tcard-meta {
+    gap: 6rpx;
+    margin-top: 6rpx;
+}
+
+.tcard.is-narrow .tcard-time,
+.tcard.is-narrow .tcard-status {
+    font-size: 17rpx;
+}
+
+.tcard.is-narrow .check {
+    width: 40rpx;
+    height: 40rpx;
+    margin-left: 8rpx;
+    border-width: 3rpx;
+}
+
+.tcard.is-narrow .check-tick {
+    width: 9rpx;
+    height: 17rpx;
+    border-right-width: 3rpx;
+    border-bottom-width: 3rpx;
+}
+
+.tcard.is-narrow .tcard-plus {
+    width: 40rpx;
+    height: 40rpx;
+    margin-left: 8rpx;
+    font-size: 26rpx;
+}
+
+/* 长事项在起点那一格标出「持续几小时」 */
+.tcard-span {
+    font-size: 18rpx;
+    color: var(--accent);
+    flex: none;
+}
+
+/* ============ 跨小时的长事项：后续每一格挂一条延续带 ============ */
+
+.tl-spans {
+    display: flex;
+    flex-direction: column;
+}
+
+/* 带子比卡片矮一半，没有阴影，只靠左边那道色条和上一张卡接起来 */
+.tl-span {
+    display: flex;
+    align-items: center;
+    gap: 8rpx;
+    height: 44rpx;
+    padding-right: 14rpx;
+    background: var(--track);
+    overflow: hidden;
+}
+
+/* 一条带子跨几格时，只在首尾两端收圆角，中间是直角，看起来才是连着的 */
+.tl-span.is-first {
+    border-radius: 14rpx 14rpx 0 0;
+}
+
+.tl-span.is-last {
+    border-radius: 0 0 14rpx 14rpx;
+}
+
+.tl-span.is-first.is-last {
+    border-radius: 14rpx;
+}
+
+.tl-span-bar {
+    width: 5rpx;
+    height: 100%;
+    flex: none;
+    opacity: 0.4;
+}
+
+.tl-span-title {
+    flex: 1;
+    margin-left: 14rpx;
+    min-width: 0;
+    font-size: 19rpx;
+    color: var(--ink2);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.tl-span-until {
+    flex: none;
+    font-size: 17rpx;
+    color: var(--ink3);
+}
+
+/* 带子和下面的卡片之间留一口气，别贴死 */
+.tl-spans + .tl-group {
+    margin-top: 12rpx;
+}
+
+/* 这一格只有延续：上下不留白，好让相邻两格接成一条长带 */
+.tl-row.span-only .tl-body {
+    padding-top: 0;
+    padding-bottom: 0;
+}
+
+/* 圆点藏起来（这一格没有新事开始），导轨线加粗染色，表示一直在进行 */
+.tl-row.span-only .tl-dot {
+    display: none;
+}
+
+.tl-row.span-only .tl-rail::before {
+    width: 4rpx;
+    margin-left: -2rpx;
+    background: var(--ink3);
+    opacity: 0.3;
+}
+
+/* 只有延续的格子：时间列不撑高、文字垂直居中，两格才能严丝合缝接上 */
+.tl-row.span-only .tl-time {
+    padding-top: 0;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+}

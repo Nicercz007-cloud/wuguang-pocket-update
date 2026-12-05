@@ -1,0 +1,305 @@
+.layer {
+    padding: 16rpx 32rpx 0;
+}
+
+/* ---------- 四个餐次 ---------- */
+
+.quick {
+    display: flex;
+    gap: 16rpx;
+}
+
+.quick-card {
+    flex: 1;
+    background: var(--card);
+    border-radius: 26rpx;
+    padding: 22rpx 0 20rpx;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12rpx;
+    box-shadow: var(--shadow);
+    border: 1rpx solid var(--line);
+}
+
+.quick-badge {
+    width: 60rpx;
+    height: 60rpx;
+    border-radius: 20rpx;
+    background: rgba(232, 134, 46, 0.12);
+    color: #E8862E;
+    font-size: 26rpx;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.quick-label {
+    font-size: 22rpx;
+    color: var(--ink2);
+}
+
+/* ---------- 日期分组 ---------- */
+
+.group {
+    margin-top: 34rpx;
+}
+
+.group-head {
+    display: flex;
+    align-items: center;
+    gap: 12rpx;
+    padding: 0 6rpx 16rpx;
+}
+
+.group-label {
+    font-size: 25rpx;
+    font-weight: 600;
+    color: var(--ink2);
+}
+
+.group-sub {
+    font-size: 20rpx;
+    color: var(--ink3);
+}
+
+.group-line {
+    flex: 1;
+    height: 1rpx;
+    background: var(--line);
+}
+
+/* ---------- 一餐卡片 ---------- */
+
+.meal {
+    display: flex;
+    align-items: center;
+    gap: 20rpx;
+    background: var(--card);
+    border-radius: 26rpx;
+    padding: 20rpx;
+    margin-bottom: 16rpx;
+    box-shadow: var(--shadow);
+    border: 1rpx solid var(--line);
+}
+
+.meal-photo {
+    width: 132rpx;
+    height: 132rpx;
+    border-radius: 20rpx;
+    flex: none;
+    background: var(--track);
+}
+
+.meal-photo-empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(232, 134, 46, 0.1);
+}
+
+.meal-photo-text {
+    font-size: 30rpx;
+    font-weight: 700;
+    color: #E8862E;
+    opacity: 0.75;
+}
+
+.meal-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.meal-head {
+    display: flex;
+    align-items: center;
+    gap: 12rpx;
+}
+
+.meal-title {
+    font-size: 29rpx;
+    font-weight: 600;
+    color: var(--ink);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 300rpx;
+}
+
+.meal-slot {
+    font-size: 18rpx;
+    color: #E8862E;
+    background: rgba(232, 134, 46, 0.12);
+    padding: 3rpx 12rpx;
+    border-radius: 999rpx;
+    flex: none;
+}
+
+.meal-meta {
+    display: flex;
+    align-items: center;
+    gap: 14rpx;
+    margin-top: 12rpx;
+}
+
+.meal-time {
+    font-size: 21rpx;
+    color: var(--ink3);
+}
+
+.stars {
+    display: flex;
+    gap: 6rpx;
+}
+
+.star {
+    width: 10rpx;
+    height: 10rpx;
+    border-radius: 50%;
+    background: var(--track);
+}
+
+.star.is-on {
+    background: #E8862E;
+}
+
+.meal-note {
+    display: block;
+    font-size: 21rpx;
+    color: var(--ink3);
+    margin-top: 10rpx;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.meal-del {
+    font-size: 20rpx;
+    color: var(--ink3);
+    padding: 10rpx 8rpx;
+    flex: none;
+}
+
+/* ---------- 空态 ---------- */
+
+.empty {
+    margin-top: 40rpx;
+    padding: 56rpx 40rpx;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16rpx;
+}
+
+.empty-title {
+    font-size: 28rpx;
+    font-weight: 600;
+    color: var(--ink2);
+}
+
+.empty-desc {
+    font-size: 23rpx;
+    color: var(--ink3);
+    text-align: center;
+    line-height: 1.7;
+}
+
+.empty-btn {
+    margin-top: 12rpx;
+    padding: 0 44rpx;
+    height: 76rpx;
+}
+
+.foot-note {
+    text-align: center;
+    font-size: 20rpx;
+    color: var(--ink3);
+    padding: 30rpx 0 10rpx;
+    opacity: 0.75;
+}
+
+/* ---------- 弹层 ---------- */
+
+.photo-picker {
+    width: 100%;
+    height: 260rpx;
+    border-radius: 24rpx;
+    background: var(--track);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 8rpx;
+}
+
+.photo-preview {
+    width: 100%;
+    height: 100%;
+}
+
+.photo-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10rpx;
+}
+
+.photo-plus {
+    font-size: 52rpx;
+    color: var(--ink3);
+    line-height: 1;
+}
+
+.photo-hint {
+    font-size: 22rpx;
+    color: var(--ink3);
+}
+
+.photo-clear {
+    font-size: 21rpx;
+    color: #C9564F;
+    padding: 8rpx 0 20rpx;
+}
+
+.sheet-input {
+    width: 100%;
+    height: 92rpx;
+    border-bottom: 1rpx solid var(--line);
+    font-size: 30rpx;
+    color: var(--ink);
+}
+
+.sheet-row {
+    display: flex;
+    align-items: center;
+    gap: 24rpx;
+    padding: 26rpx 0;
+    border-bottom: 1rpx solid var(--line);
+}
+
+.sheet-label {
+    font-size: 23rpx;
+    color: var(--ink3);
+    flex: none;
+}
+
+.rating-row {
+    display: flex;
+    gap: 16rpx;
+}
+
+.rating-dot {
+    width: 34rpx;
+    height: 34rpx;
+    border-radius: 50%;
+    background: var(--track);
+}
+
+.rating-dot.is-on {
+    background: #E8862E;
+}
+
+.sheet-save {
+    margin-top: 34rpx;
+}

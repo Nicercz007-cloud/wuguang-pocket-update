@@ -1,0 +1,93 @@
+<view class="page" style="{{themeStyle}}">
+    <view class="layer">
+        <!-- 粘贴区 -->
+        <view class="paste card">
+            <textarea
+                class="paste-input"
+                placeholder="高等数学  周一  1-2节  教三201  1-16周&#10;大学英语  周一  3-4节  A301  1-16周"
+                placeholder-class="ph"
+                value="{{text}}"
+                maxlength="-1"
+                bindinput="onInput"
+                show-confirm-bar="{{false}}"
+            ></textarea>
+            <view class="paste-bar">
+                <text class="paste-file" bindtap="onPickFile">选文件</text>
+                <text class="paste-btn" bindtap="onFillSample">示例</text>
+                <text class="paste-btn" bindtap="onClearText">清空</text>
+            </view>
+            <text class="paste-note" wx:if="{{fileName}}">已读：{{fileName}}</text>
+        </view>
+
+        <!-- 作息与教学周 -->
+        <view class="opt card">
+            <view class="opt-row">
+                <text class="opt-title">作息偏移</text>
+                <view class="stepper">
+                    <view class="step-btn" data-delta="-5" bindtap="onShift" hover-class="press" hover-stay-time="80">−</view>
+                    <text class="step-val">{{shiftMinutes > 0 ? '+' : ''}}{{shiftMinutes}}</text>
+                    <view class="step-btn" data-delta="5" bindtap="onShift" hover-class="press" hover-stay-time="80">+</view>
+                </view>
+            </view>
+
+            <view class="opt-row">
+                <text class="opt-title">开学第一周周一</text>
+                <view class="opt-right">
+                    <picker mode="date" value="{{termStart || today}}" bindchange="onTermStartChange">
+                        <view class="val-box">{{termStart || '选日期'}}</view>
+                    </picker>
+                    <text class="opt-clear" wx:if="{{termStart}}" bindtap="onClearTermStart">清空</text>
+                </view>
+            </view>
+
+            <text class="opt-now" wx:if="{{termStart}}">第 {{termWeek}} 周</text>
+        </view>
+
+        <view class="btn-primary parse-btn" bindtap="onParse" hover-class="press" hover-stay-time="80">识别课表</view>
+
+        <!-- 识别结果 -->
+        <block wx:if="{{parsed}}">
+            <view class="result" wx:if="{{total > 0}}">
+                <view class="result-head">
+                    <text class="result-title">认出 {{total}} 节课</text>
+                    <text class="result-skip" wx:if="{{skipped > 0}}">另外 {{skipped}} 行没认出来</text>
+                </view>
+
+                <view class="day-group" wx:for="{{groups}}" wx:key="day" wx:for-item="group">
+                    <text class="day-name">{{group.name}}</text>
+                    <view class="course" wx:for="{{group.items}}" wx:key="seq" wx:for-item="c">
+                        <view class="course-body">
+                            <text class="course-title">{{c.title}}</text>
+                            <view class="course-meta">
+                                <text class="course-time">{{c.spanText}}</text>
+                                <text class="course-dot">·</text>
+                                <text class="course-weeks">{{c.weeksText}}</text>
+                                <text class="course-place" wx:if="{{c.place}}">· {{c.place}}</text>
+                            </view>
+                        </view>
+                        <text
+                            class="course-del"
+                            data-title="{{c.title}}"
+                            data-day="{{c.weekday}}"
+                            data-start="{{c.start}}"
+                            bindtap="onRemoveItem"
+                        >×</text>
+                    </view>
+                </view>
+
+                <view class="btn-primary import-btn" bindtap="onImport" hover-class="press" hover-stay-time="80">导入 {{total}} 节</view>
+            </view>
+
+            <view class="empty" wx:else>
+                <text class="empty-title">没认出来</text>
+                <view class="btn-ghost empty-btn" bindtap="onFillSample" hover-class="press" hover-stay-time="80">看示例</view>
+            </view>
+        </block>
+
+        <!-- 已导入 -->
+        <view class="imported card" wx:if="{{importedCount > 0}}">
+            <text class="imported-title">已导入 {{importedCount}} 节</text>
+            <text class="imported-clear" bindtap="onClearImported">清掉</text>
+        </view>
+    </view>
+</view>

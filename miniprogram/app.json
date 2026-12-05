@@ -1,0 +1,52 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/food/food",
+    "pages/plan/plan",
+    "pages/profile/profile",
+    "pages/task-edit/task-edit",
+    "pages/settings/settings",
+    "pages/theme/theme",
+    "pages/goal/goal",
+    "pages/countdown/countdown",
+    "pages/stage-plan/stage-plan",
+    "pages/import-schedule/import-schedule",
+    "pages/focus/focus",
+    "pages/campus/campus",
+    "pages/campus-web/campus-web"
+  ],
+  "window": {
+    "navigationBarTitleText": "物光口袋",
+    "navigationBarBackgroundColor": "#FFF8F2",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#FFF8F2",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "custom": true,
+    "color": "#A79E9A",
+    "selectedColor": "#F2703F",
+    "backgroundColor": "#FFFFFF",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "今日"
+      },
+      {
+        "pagePath": "pages/food/food",
+        "text": "美食"
+      },
+      {
+        "pagePath": "pages/plan/plan",
+        "text": "计划"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

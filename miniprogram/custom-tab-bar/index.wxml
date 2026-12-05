@@ -1,0 +1,17 @@
+<view class="tabbar" style="{{styleVars}}">
+    <view class="tabbar-inner">
+        <view
+            class="tab {{selected === index ? 'is-on' : ''}}"
+            wx:for="{{list}}"
+            wx:key="key"
+            data-index="{{index}}"
+            data-path="{{item.path}}"
+            bindtap="onTap"
+            hover-class="tab-press"
+            hover-stay-time="70"
+        >
+            <view class="icon icon-{{item.key}}"></view>
+            <text class="tab-text">{{item.text}}</text>
+        </view>
+    </view>
+</view>

@@ -1,0 +1,192 @@
+<view class="page" style="{{themeStyle}}">
+    <view class="layer">
+        <text class="lead">长期目标给你一个方向，本周本月的小目标让你今天有事先做。</text>
+
+        <!-- 长期目标 -->
+        <view class="group" wx:if="{{longGoals.length}}">
+            <view class="sec-head">
+                <text class="sec-title">长期目标</text>
+                <text class="sec-extra">点标题可改，点圆圈勾节点</text>
+            </view>
+
+            <view class="lcard" wx:for="{{longGoals}}" wx:key="id" wx:for-item="goal">
+                <view class="lcard-top" data-id="{{goal.id}}" bindtap="onEditGoal" hover-class="press" hover-stay-time="80">
+                    <view class="lcard-title-row">
+                        <text class="lcard-title">{{goal.title}}</text>
+                        <text class="lcard-cat" style="color:{{goal.color}};background:{{goal.soft}}">{{goal.catName}}</text>
+                    </view>
+                    <view class="lcard-num">
+                        <text class="lcard-days {{goal.overdue ? 'is-over' : ''}}">{{goal.daysText}}</text>
+                        <text class="lcard-date">{{goal.deadlineText}} 截止</text>
+                    </view>
+                </view>
+
+                <view class="lcard-track">
+                    <view class="lcard-fill" style="width:{{goal.pct}}%;background:{{goal.color}}"></view>
+                </view>
+
+                <view class="lcard-foot">
+                    <text class="lcard-pct">{{goal.pctLabel}}</text>
+                    <text class="lcard-add" data-id="{{goal.id}}" catchtap="onAddMilestone">+ 加节点</text>
+                </view>
+
+                <view class="ms" wx:for="{{goal.milestones}}" wx:for-item="ms" wx:key="id">
+                    <view
+                        class="ms-check {{ms.done ? 'is-on' : ''}}"
+                        data-gid="{{goal.id}}"
+                        data-mid="{{ms.id}}"
+                        catchtap="onToggleMilestone"
+                     hover-class="press" hover-stay-time="80">
+                        <view class="ms-tick"></view>
+                    </view>
+                    <text class="ms-title {{ms.done ? 'is-done' : ''}}">{{ms.title}}</text>
+                    <text class="ms-del" data-gid="{{goal.id}}" data-mid="{{ms.id}}" catchtap="onRemoveMilestone">×</text>
+                </view>
+
+                <text class="lcard-hint" wx:if="{{!goal.hasMs}}">还没有节点，可以拆成几步，走一步勾一个</text>
+            </view>
+        </view>
+
+        <!-- 周期目标 -->
+        <view class="group" wx:if="{{periodGoals.length}}">
+            <view class="sec-head">
+                <text class="sec-title">本周 / 本月</text>
+                <text class="sec-extra">按打卡记录自动算</text>
+            </view>
+
+            <view class="pcard" wx:for="{{periodGoals}}" wx:key="id" data-id="{{item.id}}" bindtap="onEditGoal" hover-class="press" hover-stay-time="80">
+                <view class="pcard-top">
+                    <text class="pcard-title">{{item.title}}</text>
+                    <text class="pcard-tag">{{item.periodLabel}}</text>
+                    <text class="pcard-tag">{{item.catName}}</text>
+                </view>
+                <view class="pcard-track">
+                    <view class="pcard-fill" style="width:{{item.pct}}%;background:{{item.color}}"></view>
+                </view>
+                <view class="pcard-foot">
+                    <text class="pcard-value">{{item.value}} / {{item.target}} {{item.unitText}}</text>
+                    <text class="pcard-pct">{{item.pct}}%</text>
+                </view>
+            </view>
+        </view>
+
+        <!-- 空态 -->
+        <view class="empty" wx:if="{{empty}}">
+            <text class="empty-title">还没有目标</text>
+            <text class="empty-desc">挑一个开始，比想清楚全部再开始容易得多。</text>
+            <view class="ideas">
+                <view class="idea" wx:for="{{ideas}}" wx:key="title" data-index="{{index}}" bindtap="onUseIdea" hover-class="press" hover-stay-time="80">
+                    <view class="idea-body">
+                        <text class="idea-title">{{item.title}}</text>
+                        <text class="idea-kind">{{item.kind === 'long' ? '长期目标' : item.period === 'week' ? '本周' : '本月'}}</text>
+                    </view>
+                    <text class="idea-add">添加</text>
+                </view>
+            </view>
+        </view>
+
+        <view class="add-row">
+            <view class="add" data-kind="long" bindtap="onOpenSheet" hover-class="press" hover-stay-time="80">+ 长期目标</view>
+            <view class="add add-plain" data-kind="period" bindtap="onOpenSheet" hover-class="press" hover-stay-time="80">+ 本周本月</view>
+        </view>
+
+        <view class="foot-note">长期目标按节点算进度，没设节点时按时间走</view>
+    </view>
+
+    <!-- 新建 / 编辑 -->
+    <view class="sheet-mask" wx:if="{{showSheet}}" bindtap="onCloseSheet"></view>
+    <view class="sheet" wx:if="{{showSheet}}">
+        <view class="sheet-head">
+            <text class="sheet-title">{{editing ? '改目标' : '新目标'}}</text>
+            <text class="sheet-close" bindtap="onCloseSheet">关闭</text>
+        </view>
+
+        <view class="sheet-row">
+            <text class="sheet-label">类型</text>
+            <view class="chip-row">
+                <view
+                    class="chip {{form.kind === item.key ? 'is-on' : ''}}"
+                    wx:for="{{kinds}}"
+                    wx:key="key"
+                    data-key="{{item.key}}"
+                    bindtap="onKindTap"
+                 hover-class="press" hover-stay-time="80">{{item.label}}</view>
+            </view>
+        </view>
+
+        <input
+            class="sheet-input"
+            placeholder="比如：考上研究生、读完 12 本书"
+            placeholder-class="ph"
+            value="{{form.title}}"
+            maxlength="22"
+            bindinput="onTitleInput"
+        />
+
+        <block wx:if="{{form.kind === 'long'}}">
+            <view class="sheet-row">
+                <text class="sheet-label">截止</text>
+                <picker mode="date" value="{{form.deadline}}" bindchange="onDeadlineChange">
+                    <view class="val-box">{{form.deadline || '选日期'}}</view>
+                </picker>
+            </view>
+        </block>
+
+        <block wx:else>
+            <view class="sheet-row">
+                <text class="sheet-label">算时间</text>
+                <view class="chip-row">
+                    <view
+                        class="chip {{form.period === item.key ? 'is-on' : ''}}"
+                        wx:for="{{periods}}"
+                        wx:key="key"
+                        data-key="{{item.key}}"
+                        bindtap="onPeriodTap"
+                     hover-class="press" hover-stay-time="80">{{item.label}}</view>
+                </view>
+            </view>
+
+            <view class="sheet-row">
+                <text class="sheet-label">算什么</text>
+                <view class="chip-row">
+                    <view
+                        class="chip {{form.metric === item.key ? 'is-on' : ''}}"
+                        wx:for="{{metrics}}"
+                        wx:key="key"
+                        data-key="{{item.key}}"
+                        bindtap="onMetricTap"
+                     hover-class="press" hover-stay-time="80">{{item.label}}</view>
+                </view>
+            </view>
+
+            <view class="sheet-row">
+                <text class="sheet-label">目标值</text>
+                <view class="chip-row">
+                    <view
+                        class="chip {{form.target === item ? 'is-on' : ''}}"
+                        wx:for="{{targetOptions}}"
+                        wx:key="*this"
+                        data-value="{{item}}"
+                        bindtap="onTargetTap"
+                     hover-class="press" hover-stay-time="80">{{item}}</view>
+                </view>
+            </view>
+        </block>
+
+        <view class="sheet-row">
+            <text class="sheet-label">哪一类</text>
+            <view class="chip-row">
+                <view
+                    class="chip {{form.category === item.key ? 'is-on' : ''}}"
+                    wx:for="{{categories}}"
+                    wx:key="key"
+                    data-key="{{item.key}}"
+                    bindtap="onCategoryTap"
+                 hover-class="press" hover-stay-time="80">{{item.name}}</view>
+            </view>
+        </view>
+
+        <view class="btn-primary sheet-save" bindtap="onSaveGoal" hover-class="press" hover-stay-time="80">{{editing ? '保存' : '加上'}}</view>
+        <view class="sheet-del" wx:if="{{editing}}" bindtap="onRemoveGoal" hover-class="press" hover-stay-time="80">删掉这个目标</view>
+    </view>
+</view>

@@ -1,0 +1,65 @@
+<view class="page" style="{{themeStyle}}">
+    <image wx:if="{{bgImage}}" class="bg-photo" src="{{bgImage}}" mode="aspectFill"></image>
+    <view wx:if="{{bgImage}}" class="bg-wash"></view>
+
+    <view class="nav" style="padding-top:{{statusBarHeight}}px">
+        <view class="nav-inner">
+            <text class="nav-title">我的</text>
+        </view>
+    </view>
+
+    <view class="layer">
+        <!-- 名片 -->
+        <view class="me card">
+            <view class="me-avatar">{{avatarText}}</view>
+            <view class="me-body">
+                <text class="me-name">{{nickname}}</text>
+                <view class="me-tag-row" wx:if="{{hasStage}}">
+                    <text class="me-tag">{{stageName}}</text>
+                    <text class="me-tag-text">{{stageTag}}</text>
+                </view>
+                <text class="me-hint" wx:else>还没选身份</text>
+            </view>
+            <view class="me-edit" bindtap="onGoStage" hover-class="press" hover-stay-time="80">{{hasStage ? '设置' : '去选'}}</view>
+        </view>
+
+        <!-- 统计 -->
+        <view class="stat card">
+            <view class="stat-item">
+                <text class="stat-num">{{stats.streak}}</text>
+                <text class="stat-label">连续天数</text>
+            </view>
+            <view class="stat-divider"></view>
+            <view class="stat-item">
+                <text class="stat-num">{{stats.days}}</text>
+                <text class="stat-label">打卡天数</text>
+            </view>
+            <view class="stat-divider"></view>
+            <view class="stat-item">
+                <text class="stat-num">{{stats.checks}}</text>
+                <text class="stat-label">完成次数</text>
+            </view>
+            <view class="stat-divider"></view>
+            <view class="stat-item">
+                <text class="stat-num">{{stats.meals}}</text>
+                <text class="stat-label">记过几顿</text>
+            </view>
+        </view>
+
+        <!-- 菜单 -->
+        <view class="menu card">
+            <view class="menu-item" wx:for="{{menus}}" wx:key="key" data-path="{{item.path}}" bindtap="onMenuTap" hover-class="press" hover-stay-time="80">
+                <view class="menu-dot menu-dot-{{item.key}}"></view>
+                <view class="menu-body">
+                    <text class="menu-text">{{item.text}}</text>
+                    <text class="menu-desc">{{item.desc}}</text>
+                </view>
+                <text class="menu-arrow">›</text>
+            </view>
+        </view>
+
+        <view class="about">
+            <text class="about-title">物光口袋 {{version}}</text>
+        </view>
+    </view>
+</view>

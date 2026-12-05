@@ -1,0 +1,186 @@
+<view class="page" style="{{themeStyle}}">
+    <view class="layer">
+        <!-- 昵称 -->
+        <view class="block">
+            <text class="block-label">怎么称呼你</text>
+            <input
+                class="name-input"
+                placeholder="写个名字"
+                placeholder-class="ph"
+                value="{{nickname}}"
+                maxlength="12"
+                bindinput="onNicknameInput"
+                bindblur="onNicknameBlur"
+                bindconfirm="onNicknameBlur"
+            />
+        </view>
+
+        <!-- 身份 -->
+        <view class="block">
+            <view class="block-head">
+                <text class="block-label">现在的身份</text>
+                <text class="block-right">当前：{{stageName}}</text>
+            </view>
+            <view class="stage-grid">
+                <view
+                    class="stage-pill {{item.on ? 'is-on' : ''}}"
+                    wx:for="{{stages}}"
+                    wx:key="key"
+                    data-key="{{item.key}}"
+                    bindtap="onPickStage"
+                 hover-class="press" hover-stay-time="80">
+                    <text class="stage-pill-name">{{item.name}}</text>
+                    <text class="stage-pill-tag">{{item.tag}}</text>
+                </view>
+            </view>
+            <text class="hint">换身份只会换掉下面的设置项，已经加过的事项和记录都还在。</text>
+        </view>
+
+        <!-- 阶段专属计划入口 -->
+        <view class="block plan-link" wx:if="{{stageKey}}" bindtap="onOpenStagePlan" hover-class="press" hover-stay-time="80">
+            <view class="plan-link-body">
+                <text class="plan-link-title">{{stageName}}专属日程与目标</text>
+                <text class="plan-link-desc">几套日程模板、建议的本周目标和长期目标，都在这里</text>
+            </view>
+            <text class="plan-link-arrow">›</text>
+        </view>
+
+        <!-- 阶段专属 -->
+        <view class="block" wx:if="{{prefItems.length}}">
+            <view class="block-head">
+                <text class="block-label">{{stageName}}的设置</text>
+                <text class="block-right">只对你自己有用</text>
+            </view>
+            <view class="line" wx:for="{{prefItems}}" wx:key="key">
+                <text class="line-label">{{item.label}}</text>
+
+                <picker
+                    wx:if="{{item.type === 'time'}}"
+                    mode="time"
+                    value="{{item.value}}"
+                    data-key="{{item.key}}"
+                    bindchange="onPrefTime"
+                >
+                    <view class="val-box">{{item.display}}</view>
+                </picker>
+
+                <picker
+                    wx:elif="{{item.type === 'date'}}"
+                    mode="date"
+                    value="{{item.value || '2027-06-01'}}"
+                    data-key="{{item.key}}"
+                    bindchange="onPrefDate"
+                >
+                    <view class="val-box">{{item.display}}</view>
+                </picker>
+
+                <picker
+                    wx:elif="{{item.type === 'day'}}"
+                    mode="selector"
+                    range="{{dayNames}}"
+                    value="{{item.index}}"
+                    data-key="{{item.key}}"
+                    bindchange="onPrefDay"
+                >
+                    <view class="val-box">{{item.display}}</view>
+                </picker>
+
+                <view wx:elif="{{item.type === 'choice'}}" class="choice-row">
+                    <view
+                        class="choice-chip {{opt.value === item.value ? 'is-on' : ''}}"
+                        wx:for="{{item.options}}"
+                        wx:key="value"
+                        wx:for-item="opt"
+                        data-key="{{item.key}}"
+                        data-value="{{opt.value}}"
+                        bindtap="onPrefChoice"
+                     hover-class="press" hover-stay-time="80">{{opt.label}}</view>
+                </view>
+
+                <view wx:elif="{{item.type === 'number'}}" class="stepper">
+                    <view class="step-btn" data-key="{{item.key}}" data-delta="-1" bindtap="onPrefStep" hover-class="press" hover-stay-time="80">−</view>
+                    <text class="step-val">{{item.value}}{{item.unit}}</text>
+                    <view class="step-btn" data-key="{{item.key}}" data-delta="1" bindtap="onPrefStep" hover-class="press" hover-stay-time="80">+</view>
+                </view>
+
+                <switch
+                    wx:elif="{{item.type === 'switch'}}"
+                    checked="{{item.value}}"
+                    color="{{accentColor}}"
+                    data-key="{{item.key}}"
+                    bindchange="onPrefSwitch"
+                />
+            </view>
+        </view>
+
+        <!-- 提醒 -->
+        <view class="block">
+            <view class="block-head">
+                <text class="block-label">时间提醒</text>
+                <text class="block-right">打开小程序时生效</text>
+            </view>
+
+            <view class="line">
+                <text class="line-label">开启提醒</text>
+                <switch checked="{{remind.enabled}}" color="{{accentColor}}" bindchange="onToggleRemind" />
+            </view>
+
+            <view class="line" wx:if="{{remind.enabled}}">
+                <text class="line-label">提前多久</text>
+                <view class="chip-row small">
+                    <view
+                        class="chip {{remind.lead === item.value ? 'is-on' : ''}}"
+                        wx:for="{{leadOptions}}"
+                        wx:key="value"
+                        data-value="{{item.value}}"
+                        bindtap="onPickLead"
+                     hover-class="press" hover-stay-time="80">{{item.label}}</view>
+                </view>
+            </view>
+
+            <view class="line" wx:if="{{remind.enabled}}">
+                <text class="line-label">免打扰</text>
+                <view class="time-pair">
+                    <picker mode="time" value="{{remind.quietFrom}}" bindchange="onQuietFrom">
+                        <view class="val-box">{{remind.quietFrom}}</view>
+                    </picker>
+                    <text class="dash">–</text>
+                    <picker mode="time" value="{{remind.quietTo}}" bindchange="onQuietTo">
+                        <view class="val-box">{{remind.quietTo}}</view>
+                    </picker>
+                </view>
+            </view>
+
+            <text class="hint">小程序被关掉后收不到系统通知，这是微信的限制。想要真正推送到手机，得再开一个服务端，现在这版只做到「打开就看到」。</text>
+        </view>
+
+        <!-- 外观 -->
+        <view class="block">
+            <view class="block-head">
+                <text class="block-label">背景与外观</text>
+            </view>
+            <view class="line" bindtap="onOpenTheme" hover-class="press" hover-stay-time="80">
+                <text class="line-label">换一张背景</text>
+                <text class="val-link">去挑 ›</text>
+            </view>
+        </view>
+
+        <!-- 数据 -->
+        <view class="block">
+            <view class="block-head">
+                <text class="block-label">数据</text>
+                <text class="block-right">现在 {{taskCount}} 件事</text>
+            </view>
+            <view class="line" bindtap="onResetStage" hover-class="press" hover-stay-time="80">
+                <text class="line-label">重新选身份</text>
+                <text class="val-link">去选 ›</text>
+            </view>
+            <view class="line" bindtap="onClearData" hover-class="press" hover-stay-time="80">
+                <text class="line-label danger-text">清空所有数据</text>
+                <text class="val-link danger-text">谨慎 ›</text>
+            </view>
+        </view>
+
+        <view class="foot-note">物光口袋 1.0.0 · 数据只在本机</view>
+    </view>
+</view>

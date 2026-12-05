@@ -1,0 +1,43 @@
+<view class="page" style="{{themeStyle}}">
+    <image wx:if="{{bgImage}}" class="bg-photo" src="{{bgImage}}" mode="aspectFill"></image>
+    <view wx:if="{{bgImage}}" class="bg-wash"></view>
+
+    <view class="layer">
+        <text class="lead">换一张底色，心情会跟着变一点。</text>
+
+        <view class="grid">
+            <view
+                class="swatch {{item.on ? 'is-on' : ''}}"
+                wx:for="{{themes}}"
+                wx:key="key"
+                data-key="{{item.key}}"
+                bindtap="onPickTheme"
+             hover-class="press" hover-stay-time="80">
+                <view class="swatch-bg" style="background:linear-gradient(150deg, {{item.bg1}}, {{item.bg2}})">
+                    <view class="swatch-card" style="border-color:{{item.accent}}"></view>
+                    <view class="swatch-line" style="background:{{item.accent}}"></view>
+                </view>
+                <text class="swatch-name">{{item.name}}</text>
+                <text class="swatch-desc">{{item.desc}}</text>
+            </view>
+        </view>
+
+        <view class="photo">
+            <view class="photo-head">
+                <text class="photo-title">用自己的照片</text>
+                <text class="photo-sub">会铺满整屏，上面盖一层浅色遮罩，字还是看得清</text>
+            </view>
+
+            <view class="photo-frame" wx:if="{{bgImage}}">
+                <image class="photo-img" src="{{bgImage}}" mode="aspectFill"></image>
+            </view>
+
+            <view class="photo-actions">
+                <view class="btn-ghost photo-btn" bindtap="onPickPhoto" hover-class="press" hover-stay-time="80">{{bgImage ? '换一张' : '从相册选一张'}}</view>
+                <view class="photo-clear" wx:if="{{bgImage}}" bindtap="onClearPhoto" hover-class="press" hover-stay-time="80">去掉照片</view>
+            </view>
+        </view>
+
+        <view class="foot-note">选了立刻生效，回上一页就能看到</view>
+    </view>
+</view>

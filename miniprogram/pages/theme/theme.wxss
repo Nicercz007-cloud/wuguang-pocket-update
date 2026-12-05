@@ -1,0 +1,153 @@
+.page {
+    padding-bottom: 90rpx;
+    background-image: linear-gradient(160deg, var(--bg1) 0%, var(--bg2) 100%);
+}
+
+.layer {
+    position: relative;
+    z-index: 2;
+    padding: 26rpx 32rpx 0;
+}
+
+.lead {
+    font-size: 24rpx;
+    color: var(--ink2);
+    line-height: 1.7;
+    display: block;
+    margin-bottom: 26rpx;
+}
+
+.grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20rpx;
+}
+
+.swatch {
+    width: calc(50% - 10rpx);
+    background: var(--card);
+    border-radius: 26rpx;
+    padding: 14rpx 14rpx 20rpx;
+    border: 2rpx solid transparent;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 10rpx;
+}
+
+.swatch.is-on {
+    border-color: var(--accent);
+}
+
+.swatch-bg {
+    width: 100%;
+    height: 168rpx;
+    border-radius: 18rpx;
+    position: relative;
+    overflow: hidden;
+}
+
+.swatch-card {
+    position: absolute;
+    left: 24rpx;
+    right: 24rpx;
+    top: 30rpx;
+    height: 62rpx;
+    border-radius: 14rpx;
+    background: rgba(255, 255, 255, 0.72);
+    border: 2rpx solid;
+    opacity: 0.85;
+}
+
+.swatch-line {
+    position: absolute;
+    left: 40rpx;
+    top: 52rpx;
+    width: 62rpx;
+    height: 12rpx;
+    border-radius: 999rpx;
+    opacity: 0.9;
+}
+
+.swatch-name {
+    font-size: 24rpx;
+    font-weight: 600;
+    color: var(--ink);
+    padding-left: 6rpx;
+}
+
+.swatch-desc {
+    font-size: 19rpx;
+    color: var(--ink3);
+    padding-left: 6rpx;
+}
+
+/* ---------- 照片 ---------- */
+
+.photo {
+    margin-top: 34rpx;
+    background: var(--card);
+    border-radius: 28rpx;
+    padding: 28rpx;
+    box-shadow: var(--shadow);
+    border: 1rpx solid var(--line);
+}
+
+.photo-head {
+    margin-bottom: 20rpx;
+}
+
+.photo-title {
+    font-size: 26rpx;
+    font-weight: 600;
+    color: var(--ink);
+    display: block;
+}
+
+.photo-sub {
+    display: block;
+    font-size: 20rpx;
+    color: var(--ink3);
+    line-height: 1.7;
+    margin-top: 8rpx;
+}
+
+.photo-frame {
+    width: 100%;
+    height: 240rpx;
+    border-radius: 20rpx;
+    overflow: hidden;
+    margin-bottom: 18rpx;
+}
+
+.photo-img {
+    width: 100%;
+    height: 100%;
+}
+
+.photo-actions {
+    display: flex;
+    align-items: center;
+    gap: 20rpx;
+}
+
+.photo-btn {
+    flex: 1;
+    height: 80rpx;
+    font-size: 25rpx;
+    border-radius: 999rpx;
+}
+
+.photo-clear {
+    font-size: 22rpx;
+    color: #C9564F;
+    padding: 10rpx 8rpx;
+}
+
+.foot-note {
+    text-align: center;
+    font-size: 20rpx;
+    color: var(--ink3);
+    padding: 36rpx 0;
+    opacity: 0.75;
+}

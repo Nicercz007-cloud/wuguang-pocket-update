@@ -1,0 +1,631 @@
+<view class="page arch-{{arch}}" style="{{themeStyle}}{{skinStyle}}">
+    <image wx:if="{{bgImage}}" class="bg-photo" src="{{bgImage}}" mode="aspectFill"></image>
+    <view wx:if="{{bgImage}}" class="bg-wash"></view>
+    <view wx:if="{{!bgImage}}" class="aura">
+        <view class="aura-a"></view>
+        <view class="aura-b"></view>
+    </view>
+
+    <!-- 第一次进来：先选身份 -->
+    <view class="welcome" wx:if="{{!hasStage}}">
+        <view style="height:{{statusBarHeight}}px"></view>
+        <view class="welcome-body">
+            <text class="brand">物光口袋</text>
+            <text class="welcome-title">先选一个身份</text>
+            <text class="welcome-desc">小学到上班，也包括自己安排时间的人。每个阶段有自己的节奏，选错了随时能改。</text>
+
+            <view class="stage-list">
+                <view class="stage-card" wx:for="{{stages}}" wx:key="key" data-key="{{item.key}}" bindtap="onPickStage" hover-class="press" hover-stay-time="80">
+                    <view class="stage-badge">{{item.initial}}</view>
+                    <view class="stage-body">
+                        <view class="stage-name-row">
+                            <text class="stage-name">{{item.name}}</text>
+                            <text class="stage-tag">{{item.tag}}</text>
+                        </view>
+                        <text class="stage-intro">{{item.intro}}</text>
+                    </view>
+                    <text class="stage-arrow">›</text>
+                </view>
+            </view>
+
+            <text class="welcome-foot">所有数据只存在这台手机上</text>
+        </view>
+    </view>
+
+    <block wx:else>
+        <!-- 导航 -->
+        <view class="nav" style="padding-top:{{statusBarHeight}}px">
+            <view class="nav-inner">
+                <view class="nav-left">
+                    <view class="title-row">
+                        <text class="nav-title">{{dateTitle}}</text>
+                        <text class="back-today" wx:if="{{!isToday}}" bindtap="onBackToday" hover-class="press">回到今天</text>
+                    </view>
+                    <text class="nav-sub">{{dateSub}} · {{stageGreet}}</text>
+                </view>
+                <view class="avatar" bindtap="onOpenSettings" hover-class="press" hover-stay-time="80">{{avatarText}}</view>
+            </view>
+        </view>
+
+        <view class="layer {{swap ? 'is-swap' : ''}}">
+            <view class="campus-shortcut card" bindtap="onOpenCampus" hover-class="press">
+                <view class="campus-shortcut-mark">CSU</view>
+                <view class="campus-shortcut-copy"><text class="campus-shortcut-title">中南大学服务</text><text class="campus-shortcut-desc">教务、图书馆与校园生活入口</text></view>
+                <text class="campus-shortcut-arrow">›</text>
+            </view>
+            <!-- 一周 -->
+            <view class="week card">
+                <view
+                    class="week-item {{item.key === dateKey ? 'is-on' : ''}} {{item.isToday ? 'is-today' : ''}}"
+                    wx:for="{{week}}"
+                    wx:key="key"
+                    data-key="{{item.key}}"
+                    bindtap="onPickDate"
+                    hover-class="press"
+                    hover-stay-time="80"
+                >
+                    <text class="week-name">{{item.week}}</text>
+                    <text class="week-day">{{item.day}}</text>
+                    <view class="week-dot">
+                        <view class="week-dot-fill" style="width:{{item.pct}}%"></view>
+                    </view>
+                </view>
+            </view>
+
+            <!-- ============ 各阶段自己的首页骨架 ============ -->
+
+            <!-- 小学生：星星罐 + 三段式 -->
+            <block wx:if="{{arch === 'kid'}}">
+                <view class="stars card">
+                    <view class="stars-head">
+                        <text class="stars-title">今天的小红花</text>
+                        <text class="stars-num">{{home.kid.starGot}} / {{home.kid.starTarget}}</text>
+                    </view>
+                    <view class="stars-jar">
+                        <view class="star {{item ? 'is-on' : ''}}" wx:for="{{home.kid.stars}}" wx:key="index">★</view>
+                    </view>
+                    <text class="stars-cheer">{{home.kid.cheer}}</text>
+                </view>
+
+                <block wx:if="{{!view.empty}}">
+                <view class="seg" wx:for="{{home.kid.segments}}" wx:key="key" wx:for-item="seg">
+                    <view class="seg-head">
+                        <text class="seg-name">{{seg.name}}</text>
+                        <text class="seg-hint">{{seg.hint}}</text>
+                        <text class="seg-done {{seg.allDone ? 'is-all' : ''}}">{{seg.done}}/{{seg.total}}</text>
+                    </view>
+                    <view
+                        class="kid-row {{item.done ? 'is-done' : ''}} {{popId === item.id ? 'is-pop' : ''}}"
+                        wx:for="{{seg.items}}"
+                        wx:key="id"
+                        wx:for-item="item"
+                        data-id="{{item.id}}"
+                        data-loop="{{item.loop}}"
+                        bindtap="onKidItem"
+                        hover-class="press"
+                        hover-stay-time="80"
+                    >
+                        <view
+                            class="kid-check {{item.done ? 'is-on' : ''}}"
+                            style="{{item.done ? 'background:' + item.color + ';border-color:' + item.color : 'border-color:' + item.color}}"
+                        ></view>
+                        <text class="kid-title">{{item.title}}</text>
+                        <text class="kid-time">{{item.loop ? item.repeatText : item.spanText}}</text>
+                    </view>
+                    <text class="kid-empty" wx:if="{{seg.empty}}">这一段空着，可以玩</text>
+                </view>
+
+                <view class="seg" wx:if="{{home.kid.anytime.length}}">
+                    <view class="seg-head">
+                        <text class="seg-name">随时</text>
+                        <text class="seg-hint">想起来就做</text>
+                    </view>
+                    <view
+                        class="kid-row {{item.done ? 'is-done' : ''}} {{popId === item.id ? 'is-pop' : ''}}"
+                        wx:for="{{home.kid.anytime}}"
+                        wx:key="id"
+                        data-id="{{item.id}}"
+                        data-loop="{{item.loop}}"
+                        bindtap="onKidItem"
+                        hover-class="press"
+                        hover-stay-time="80"
+                    >
+                        <view
+                            class="kid-check {{item.done ? 'is-on' : ''}}"
+                            style="{{item.done ? 'background:' + item.color + ';border-color:' + item.color : 'border-color:' + item.color}}"
+                        ></view>
+                        <text class="kid-title">{{item.title}}</text>
+                        <text class="kid-time">{{item.loop ? item.repeatText : '随时'}}</text>
+                    </view>
+                </view>
+                </block>
+            </block>
+
+            <!-- 高中生：考试倒计时当主角 -->
+            <block wx:if="{{arch === 'exam'}}">
+                <view class="exam card" wx:if="{{home.exam.exam}}">
+                    <view class="exam-left">
+                        <text class="exam-label">距离 {{home.exam.exam.dateText}}</text>
+                        <view class="exam-num-row">
+                            <text class="exam-num">{{home.exam.exam.numText}}</text>
+                            <text class="exam-unit">{{home.exam.exam.unit}}</text>
+                        </view>
+                    </view>
+                    <view class="exam-right">
+                        <text class="exam-today">今天 {{home.exam.paperDone}}/{{home.exam.paperTotal}}</text>
+                        <view class="exam-track">
+                            <view class="exam-fill" style="width:{{home.exam.paperPct}}%"></view>
+                        </view>
+                        <text class="exam-left-text">还剩 {{home.exam.paperLeft}} 件没做</text>
+                    </view>
+                </view>
+                <view class="exam card" wx:else>
+                    <text class="exam-empty">去设置里填上高考日期，这里会天天替你数</text>
+                </view>
+            </block>
+
+            <!-- 初中生：学科分栏 -->
+            <block wx:if="{{arch === 'teen'}}">
+                <view class="subs card" wx:if="{{home.teen.subjects.length}}">
+                    <view class="subs-head">
+                        <text class="subs-title">按科目看</text>
+                        <text class="subs-hint">{{home.done}}/{{home.total}} 件</text>
+                    </view>
+                    <view class="sub" wx:for="{{home.teen.subjects}}" wx:key="key">
+                        <view class="sub-top">
+                            <view class="sub-dot" style="background:{{item.color}}"></view>
+                            <text class="sub-name">{{item.name}}</text>
+                            <text class="sub-count">{{item.done}}/{{item.total}}</text>
+                        </view>
+                        <view class="sub-track">
+                            <view class="sub-fill" style="width:{{item.pct}}%;background:{{item.color}}"></view>
+                        </view>
+                    </view>
+                </view>
+            </block>
+
+            <!-- 上班族：按岗位换一套排法 -->
+            <block wx:if="{{arch === 'work'}}">
+                <!-- 坐班：今天要交出去的三件事 -->
+                <view class="deliver card" wx:if="{{home.work.job === 'office'}}">
+                    <view class="deliver-head">
+                        <text class="deliver-title">今天要交出去的</text>
+                        <text class="deliver-count">{{home.work.deliverDone}}/{{home.work.deliverTotal}}</text>
+                    </view>
+                    <view class="deliver-row {{popId === item.id ? 'is-pop' : ''}}" wx:for="{{home.work.top3}}" wx:key="id" wx:for-item="item">
+                        <view class="deliver-idx" style="color:{{item.color}}">{{index + 1}}</view>
+                        <view class="deliver-body" data-id="{{item.id}}" bindtap="onOpenTask" hover-class="press" hover-stay-time="80">
+                            <text class="deliver-name">{{item.title}}</text>
+                            <text class="deliver-time">{{item.spanText}} · {{item.catName}}</text>
+                        </view>
+                        <view
+                            class="deliver-check"
+                            data-id="{{item.id}}"
+                            catchtap="onToggleTask"
+                            style="border-color:{{item.color}}"
+                         hover-class="press" hover-stay-time="80"></view>
+                    </view>
+                    <text class="deliver-rest" wx:if="{{home.work.restCount > 0}}">还有 {{home.work.restCount}} 件</text>
+                    <text class="deliver-rest is-clear" wx:if="{{home.work.allClear}}">今天的事都交出去了</text>
+                    <text class="deliver-rest" wx:if="{{home.work.deliverTotal === 0}}">今天还没排事</text>
+                </view>
+
+                <!-- 轮班：今天什么班，交接还剩什么 -->
+                <view class="shift card" wx:elif="{{home.work.job === 'shift'}}">
+                    <view class="shift-top">
+                        <view class="shift-badge {{home.work.shift.isOff ? 'is-off' : ''}}">{{home.work.shift.short}}</view>
+                        <view class="shift-body">
+                            <text class="shift-name">{{home.work.shift.name}}</text>
+                            <text class="shift-time">{{home.work.shift.timeText}}</text>
+                        </view>
+                        <view class="shift-hours" wx:if="{{!home.work.shift.isOff}}">
+                            <text class="shift-hours-num">{{home.work.shift.hours}}</text>
+                            <text class="shift-hours-unit">小时</text>
+                        </view>
+                    </view>
+
+                    <view class="shift-meta">
+                        <text class="shift-meta-item">班内 {{home.work.inShift.length}} 件</text>
+                        <text class="shift-meta-item">班后 {{home.work.offShiftCount}} 件</text>
+                        <text class="shift-meta-item is-warn" wx:if="{{home.work.handover > 0}}">{{home.work.handover}} 件没交接</text>
+                    </view>
+
+                    <view
+                        class="shift-row {{item.done ? 'is-done' : ''}}"
+                        wx:for="{{home.work.inShift}}"
+                        wx:key="id"
+                        wx:for-item="item"
+                        data-id="{{item.id}}"
+                        bindtap="onOpenTask"
+                        hover-class="press"
+                        hover-stay-time="80"
+                    >
+                        <text class="shift-row-time">{{item.spanText}}</text>
+                        <text class="shift-row-name">{{item.title}}</text>
+                    </view>
+                    <text class="shift-empty" wx:if="{{!home.work.inShift.length}}">这个班次里没有排事，安心上下班</text>
+                    <text class="shift-next" wx:if="{{home.work.shift.nextName}}">下一轮轮到的班次：{{home.work.shift.nextName}}</text>
+                </view>
+
+                <!-- 教师：今天几节课，还有多少要批 -->
+                <view class="teach card" wx:elif="{{home.work.job === 'teach'}}">
+                    <view class="teach-head">
+                        <view class="teach-num-row">
+                            <text class="teach-num">{{home.work.lessonCount}}</text>
+                            <text class="teach-unit">节课</text>
+                        </view>
+                        <text class="teach-next" wx:if="{{home.work.nextLesson}}">下一节 {{home.work.nextLesson.start}} · {{home.work.nextLesson.title}}</text>
+                        <text class="teach-next" wx:else>今天的课上完了</text>
+                    </view>
+                    <view class="teach-row" wx:for="{{home.work.lessons}}" wx:key="id" wx:for-item="item" hover-class="press" hover-stay-time="80">
+                        <text class="teach-time">{{item.spanText}}</text>
+                        <view class="teach-body">
+                            <text class="teach-title">{{item.title}}</text>
+                            <text class="teach-place" wx:if="{{item.place}}">{{item.place}}</text>
+                        </view>
+                    </view>
+                    <view class="teach-foot">
+                        <text class="teach-foot-item">要批的 {{home.work.papers}} 件</text>
+                        <text class="teach-foot-item">其他 {{home.work.todoCount}} 件</text>
+                    </view>
+                </view>
+
+                <!-- 销售外勤：今日目标还差几件 -->
+                <view class="sales card" wx:elif="{{home.work.job === 'sales'}}">
+                    <view class="sales-head">
+                        <text class="sales-label">今日目标</text>
+                        <text class="sales-count">{{home.work.hit}}<text class="sales-target">/{{home.work.target}}</text></text>
+                    </view>
+                    <view class="sales-track">
+                        <view class="sales-fill" style="width:{{home.work.pct}}%"></view>
+                    </view>
+                    <text class="sales-left" wx:if="{{!home.work.reached}}">还差 {{home.work.left}} 件，下一个：{{home.work.next ? home.work.next.title : '还没排'}}</text>
+                    <text class="sales-left is-done" wx:else>今天的目标够了，别再硬撑</text>
+                </view>
+            </block>
+
+            <!-- 自由安排：一件事 + 两个锚点 -->
+            <block wx:if="{{arch === 'free'}}">
+                <view class="focusone card">
+                    <text class="fo-label">今天最重要的一件事</text>
+                    <text class="fo-title" wx:if="{{home.free.focus}}">{{home.free.focus.title}}</text>
+                    <text class="fo-title is-empty" wx:else>还没定，先看看时间轴</text>
+                    <view class="fo-anchors">
+                        <view class="fo-anchor" wx:for="{{home.free.anchors}}" wx:key="key">
+                            <text class="fo-anchor-time">{{item.time}}</text>
+                            <text class="fo-anchor-name">{{item.label}}</text>
+                        </view>
+                    </view>
+                    <text class="fo-left" wx:if="{{home.free.focusLeft > 0}}">今天还剩 {{home.free.focusLeft}} 件</text>
+                </view>
+            </block>
+
+            <!-- 大学生：七天内到期 -->
+            <block wx:if="{{arch === 'campus' && home.campus.ddl.length}}">
+                <view class="ddl card">
+                    <view class="ddl-head">
+                        <text class="ddl-title">七天内的截止</text>
+                        <text class="ddl-more" bindtap="onOpenCountdown">全部 ›</text>
+                    </view>
+                    <view class="ddl-row" wx:for="{{home.campus.ddl}}" wx:key="id" bindtap="onOpenCountdown" hover-class="press" hover-stay-time="80">
+                        <view class="ddl-dot {{item.urgent ? 'is-urgent' : ''}}" style="background:{{item.color}}"></view>
+                        <text class="ddl-name">{{item.title}}</text>
+                        <text class="ddl-days {{item.urgent ? 'is-urgent' : ''}}">{{item.daysText}}</text>
+                    </view>
+                </view>
+            </block>
+
+            <!-- 专注入口 -->
+            <view class="focus-strip card" bindtap="onOpenFocus" hover-class="press" hover-stay-time="80">
+                <view class="fs-left">
+                    <text class="fs-title">专注</text>
+                    <text class="fs-desc">{{focusCount > 0 ? '今天 ' + focusCount + ' 个番茄' : '还没开始'}}</text>
+                </view>
+                <text class="fs-arrow">›</text>
+            </view>
+
+            <!-- 这套骨架把版块收起来时，至少留一个专属计划入口 -->
+            <view class="stage-line" wx:if="{{!showBoard}}" bindtap="onOpenStagePlan" hover-class="press" hover-stay-time="80">
+                <text class="sl-text">{{stageName}} · 专属计划</text>
+                <text class="sl-arrow">›</text>
+            </view>
+
+            <!-- 阶段专属计划 + 倒计时 + 长期目标 -->
+            <view class="board card" wx:if="{{showBoard}}">
+                <view class="board-stage" bindtap="onOpenStagePlan" hover-class="press" hover-stay-time="80">
+                    <view class="bs-badge">{{stageInitial}}</view>
+                    <view class="bs-body">
+                        <text class="bs-title">{{stageName}} · 专属计划</text>
+                        <text class="bs-focus">{{stageFocus}}</text>
+                    </view>
+                    <text class="bs-arrow">›</text>
+                </view>
+
+                <view class="board-cd" wx:if="{{countdowns.length}}">
+                    <view class="bc-head">
+                        <text class="bc-label">倒计时</text>
+                        <text class="bc-more" bindtap="onOpenCountdown">全部 ›</text>
+                    </view>
+                    <scroll-view class="bc-scroll" scroll-x enable-flex show-scrollbar="{{false}}">
+                        <view
+                            class="bc-pill"
+                            wx:for="{{countdowns}}"
+                            wx:key="id"
+                            bindtap="onOpenCountdown"
+                         hover-class="press" hover-stay-time="80">
+                            <text class="bc-title">{{item.title}}</text>
+                            <view class="bc-num-row">
+                                <text class="bc-num" style="color:{{item.color}}">{{item.bigNum}}</text>
+                                <text class="bc-unit">天</text>
+                            </view>
+                        </view>
+                        <view class="bc-pill is-add" bindtap="onOpenCountdown" hover-class="press" hover-stay-time="80">
+                            <text class="bc-add">+</text>
+                        </view>
+                    </scroll-view>
+                </view>
+
+                <view class="board-cd-empty" wx:else bindtap="onOpenCountdown" hover-class="press" hover-stay-time="80">
+                    <text class="bce-text">记一个重要的日子，看它一天天走近</text>
+                    <text class="bce-add">+ 倒计时</text>
+                </view>
+
+                <view class="board-lg" wx:if="{{longGoal}}" bindtap="onOpenGoal" hover-class="press" hover-stay-time="80">
+                    <view class="lg-body">
+                        <view class="lg-title-row">
+                            <text class="lg-label">长期目标</text>
+                            <text class="lg-title">{{longGoal.title}}</text>
+                        </view>
+                        <view class="lg-track">
+                            <view class="lg-fill" style="width:{{longGoal.pct}}%"></view>
+                        </view>
+                        <text class="lg-sub">{{longGoal.pctLabel}}</text>
+                    </view>
+                    <view class="lg-right">
+                        <text class="lg-days {{longGoal.overdue ? 'is-over' : ''}}">{{longGoal.daysText}}</text>
+                        <text class="lg-date">{{longGoal.deadlineText}}</text>
+                    </view>
+                </view>
+            </view>
+
+            <!-- 大学及以上：这周课表 -->
+            <view class="tt card" wx:if="{{isCollege}}">
+                <view class="tt-head" bindtap="onToggleGrid" hover-class="press" hover-stay-time="80">
+                    <view class="tt-head-text">
+                        <text class="tt-title">这周课表</text>
+                        <text class="tt-sub">{{gridSummary.text}}</text>
+                    </view>
+                    <view class="tt-actions">
+                        <text class="tt-import" wx:if="{{grid.empty}}" catchtap="onOpenImport">导入</text>
+                        <text class="tt-toggle">{{gridFold ? '展开' : '收起'}}</text>
+                    </view>
+                </view>
+
+                <block wx:if="{{grid && !grid.empty && !gridFold}}">
+                    <view class="tt-week">
+                        <view class="tt-label-col"></view>
+                        <view
+                            class="tt-day {{col.isToday ? 'is-today' : ''}} {{col.isWeekend ? 'is-weekend' : ''}}"
+                            wx:for="{{grid.cols}}"
+                            wx:for-item="col"
+                            wx:key="key"
+                        >
+                            <text class="tt-day-name">{{col.name}}</text>
+                            <view class="tt-day-dot" wx:if="{{col.hasCourse}}"></view>
+                        </view>
+                    </view>
+
+                    <view class="tt-body" style="height:{{grid.height}}rpx">
+                        <view class="tt-label-col">
+                            <view
+                                class="tt-period"
+                                wx:for="{{grid.rows}}"
+                                wx:for-item="r"
+                                wx:key="idx"
+                                style="top:{{r.top}}rpx;height:{{grid.rowHeight}}rpx"
+                            >
+                                <text class="tt-period-num">{{r.label}}</text>
+                            </view>
+                        </view>
+
+                        <view
+                            class="tt-col {{col.isToday ? 'is-today' : ''}}"
+                            wx:for="{{grid.cols}}"
+                            wx:for-item="col"
+                            wx:key="key"
+                        >
+                            <view
+                                class="tt-line"
+                                wx:for="{{grid.rows}}"
+                                wx:for-item="r"
+                                wx:key="idx"
+                                style="top:{{r.top}}rpx"
+                            ></view>
+                            <view
+                                class="tt-block"
+                                wx:for="{{col.blocks}}"
+                                wx:for-item="b"
+                                wx:key="id"
+                                style="top:{{b.top}}rpx;height:{{b.height}}rpx;background:{{b.soft}};border-left-color:{{b.color}}"
+                                data-id="{{b.id}}"
+                                bindtap="onOpenCourse"
+                             hover-class="press" hover-stay-time="80">
+                                <text class="tt-block-title" style="color:{{b.color}}">{{b.short}}</text>
+                                <text class="tt-block-place" wx:if="{{b.place}}">{{b.place}}</text>
+                            </view>
+                        </view>
+                    </view>
+                </block>
+
+                <view class="tt-empty" wx:if="{{grid && grid.empty && !gridFold}}" bindtap="onOpenImport" hover-class="press" hover-stay-time="80">
+                    <text class="tt-empty-text">{{gridEmptyText}}</text>
+                    <text class="tt-empty-add">去导入 ›</text>
+                </view>
+            </view>
+
+            <!-- 提醒 -->
+            <view class="remind" wx:if="{{reminder}}">
+                <view class="remind-dot"></view>
+                <text class="remind-text">{{reminder.title}} · {{reminder.text}}</text>
+                <text class="remind-close" bindtap="onDismissReminder">知道了</text>
+            </view>
+
+            <!-- 今日概览 -->
+            <view class="hero card" wx:if="{{showHero}}">
+                <view class="hero-main">
+                    <view class="hero-num-row">
+                        <text class="hero-num">{{view.doneCount}}</text>
+                        <text class="hero-total">/ {{view.total}}</text>
+                    </view>
+                    <text class="hero-label">{{heroText}}</text>
+                </view>
+                <view class="hero-side">
+                    <text class="hero-pct">{{view.pct}}%</text>
+                    <view class="hero-track">
+                        <view class="hero-fill" style="width:{{view.pct}}%"></view>
+                    </view>
+                </view>
+                <view class="hero-cats" wx:if="{{view.cats.length}}">
+                    <view class="hero-cat" wx:for="{{view.cats}}" wx:key="key">
+                        <view class="hero-dot" style="background:{{item.color}}"></view>
+                        <text class="hero-cat-text">{{item.name}} {{item.done}}/{{item.total}}</text>
+                    </view>
+                </view>
+                <text class="hero-loop" wx:if="{{view.loopCount > 0}}">循环 {{view.loopCount}} 件 · 记了 {{view.loopDone}} 次</text>
+            </view>
+
+            <!-- 筛选 -->
+            <view class="toolbar" wx:if="{{showTimeline}}">
+                <view class="filters">
+                    <view
+                        class="filter {{filter === item.key ? 'is-on' : ''}}"
+                        wx:for="{{filters}}"
+                        wx:key="key"
+                        data-key="{{item.key}}"
+                        bindtap="onFilterTap"
+                        hover-class="press"
+                        hover-stay-time="80"
+                    >{{item.label}}</view>
+                </view>
+                <text class="jump-now" wx:if="{{isToday}}" bindtap="onJumpNow" hover-class="press">回到现在</text>
+            </view>
+
+            <!-- 时间轴 -->
+            <view class="tl" wx:if="{{showTimeline}}">
+                <view
+                    class="tl-row {{row.kind}} {{row.isNow ? 'is-now' : ''}} {{row.spanOnly ? 'span-only' : ''}}"
+                    wx:for="{{view.rows}}"
+                    wx:key="label"
+                    wx:for-item="row"
+                    wx:for-index="rowIndex"
+                    id="tl-row-{{rowIndex}}"
+                >
+                    <view class="tl-time">
+                        <text class="tl-time-text">{{row.label}}</text>
+                    </view>
+                    <view class="tl-rail">
+                        <view class="tl-dot"></view>
+                    </view>
+                    <view class="tl-body">
+                        <block wx:if="{{row.kind === 'gap'}}">
+                            <view class="tl-gap" data-hour="{{row.from}}" bindtap="onAddAt">
+                                <text class="tl-gap-text">空着 {{row.hours}} 小时</text>
+                                <text class="tl-gap-add">+ 加点什么</text>
+                            </view>
+                        </block>
+                        <block wx:else>
+                            <!-- 跨小时：这一格还在上一件事里 -->
+                            <view class="tl-spans" wx:if="{{row.spans.length}}">
+                                <view
+                                    class="tl-span {{span.isFirst ? 'is-first' : ''}} {{span.isLast ? 'is-last' : ''}}"
+                                    wx:for="{{row.spans}}"
+                                    wx:key="key"
+                                    wx:for-item="span"
+                                    data-id="{{span.item.id}}"
+                                    bindtap="onOpenTask"
+                                    hover-class="press"
+                                    hover-stay-time="80"
+                                >
+                                    <view class="tl-span-bar" style="background:{{span.item.color}}"></view>
+                                    <text class="tl-span-title">{{span.item.title}}</text>
+                                    <text class="tl-span-until">{{span.untilText}}</text>
+                                </view>
+                            </view>
+
+                            <view
+                                class="tl-group"
+                                wx:for="{{row.groups}}"
+                                wx:key="key"
+                                wx:for-item="group"
+                            >
+                                <view class="tl-lanes">
+                                    <view
+                                        class="tcard {{item.status}} {{item.loop ? 'is-loop' : ''}} {{item.parallel ? 'is-narrow' : ''}} {{popId === item.id ? 'is-pop' : ''}}"
+                                        wx:for="{{group.items}}"
+                                        wx:for-item="item"
+                                        wx:key="id"
+                                        data-id="{{item.id}}"
+                                        data-loop="{{item.loop}}"
+                                        bindtap="onOpenTask"
+                                        bindlongpress="onLongPressTask"
+                                        hover-class="press"
+                                        hover-stay-time="80"
+                                    >
+                                        <view class="tcard-bar" style="background:{{item.color}}"></view>
+                                        <view class="tcard-main">
+                                            <view class="tcard-head">
+                                                <text class="tcard-title">{{item.title}}</text>
+                                                <text class="tcard-cat" wx:if="{{!item.parallel}}" style="color:{{item.color}};background:{{item.soft}}">{{item.catName}}</text>
+                                                <text class="tcard-count" wx:if="{{item.loop}}">{{item.count}} 次</text>
+                                            </view>
+                                            <view class="tcard-meta">
+                                                <text class="tcard-time">{{item.loop ? item.repeatText : item.spanText}}</text>
+                                                <text class="tcard-sep" wx:if="{{!item.parallel}}">·</text>
+                                                <text class="tcard-place" wx:if="{{item.place && !item.parallel}}">{{item.place}}</text>
+                                                <text class="tcard-sep" wx:if="{{item.place && !item.parallel}}">·</text>
+                                                <text class="tcard-span" wx:if="{{!item.loop && !item.parallel && item.spanHours >= 1.5}}">{{item.spanHours}} 小时</text>
+                                                <text class="tcard-sep" wx:if="{{!item.loop && !item.parallel && item.spanHours >= 1.5}}">·</text>
+                                                <text class="tcard-status">{{item.statusText}}</text>
+                                            </view>
+                                        </view>
+                                        <view
+                                            wx:if="{{item.loop}}"
+                                            class="tcard-plus {{item.status === 'due' ? 'is-due' : ''}}"
+                                            data-id="{{item.id}}"
+                                            catchtap="onBumpLoop"
+                                         hover-class="press" hover-stay-time="80">+</view>
+                                        <view
+                                            wx:else
+                                            class="check {{item.done ? 'is-done' : ''}}"
+                                            data-id="{{item.id}}"
+                                            catchtap="onToggleTask"
+                                            style="{{item.done ? 'background:' + item.color + ';border-color:' + item.color : 'border-color:' + item.color}}"
+                                         hover-class="press" hover-stay-time="80">
+                                            <view class="check-tick"></view>
+                                        </view>
+                                    </view>
+                                </view>
+                            </view>
+                        </block>
+                    </view>
+                </view>
+            </view>
+
+            <!-- 空态 -->
+            <view class="empty card" wx:if="{{view.empty}}">
+                <text class="empty-title">今天还没有安排</text>
+                <text class="empty-desc">点右下角加一件小事，或者去「计划」里用阶段模板一键铺开一整天。</text>
+            </view>
+
+            <view class="foot-note" wx:if="{{!view.empty}}">
+                <text wx:if="{{view.pending > 0}}">今天还剩 {{view.pending}} 件没做</text>
+                <text wx:else>今天的都做完了</text>
+            </view>
+        </view>
+
+        <!-- 新建 -->
+        <view class="fab" bindtap="onCreate">
+            <view class="fab-plus"></view>
+        </view>
+    </block>
+</view>

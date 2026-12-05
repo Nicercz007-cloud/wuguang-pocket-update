@@ -1,1 +1,8 @@
-{"versionCode":1,"versionName":"v0.0.1","apk":"pocket-0.0.1.apk","sha256":"74bfea1ca853384b855242ed19e3e825368488b3dda78c4b113b90cc2718093a"}
+{
+  "versionCode": 2,
+  "versionName": "v0.0.2",
+  "apk": "pocket-0.0.2.apk",
+  "notes": "恢复原版布局，在我的校园服务增加本科生院、研究生院。",
+  "size": 3576552,
+  "sha256": "4d05351bb84dc088cc902840b5d72996d3dc7bd2d5c80619924b9c38ae3761e1"
+}

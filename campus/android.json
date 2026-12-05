@@ -1,8 +1,8 @@
 {
-  "versionCode": 3,
-  "versionName": "v0.0.3",
-  "apk": "pocket-0.0.3.apk",
-  "notes": "校园服务名称支持换行，精简个人页与状态页，课表支持单日查看。",
-  "size": 3576552,
-  "sha256": "fe7552fadc6458bf63eec1dfeb4f3fcfe780d2bc67ff9ac7f349cd27fecc7e6a"
+  "versionCode": 4,
+  "versionName": "v0.0.4",
+  "apk": "pocket-0.0.4.apk",
+  "notes": "新增校内网站分组目录，支持应用内浏览；状态页移除课程卡，待办置顶。",
+  "size": 3625829,
+  "sha256": "2d666cc7c71faefdba50f3ed3f9e111f2287b6570c2e62b5746df811c1c52514"
 }

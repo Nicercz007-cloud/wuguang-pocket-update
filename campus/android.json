@@ -1,8 +1,8 @@
 {
-  "versionCode": 7,
-  "versionName": "v0.0.7",
-  "apk": "pocket-0.0.7.apk",
-  "notes": "修复相册壁纸并增加即时预览；侧栏可拖动，重排月度账本与文档扫描工作台。",
-  "size": 3654564,
-  "sha256": "6097206885808145683806e3c4a945c6064397c34fd6005c809916e54567d0ae"
+  "versionCode": 8,
+  "versionName": "v0.0.8",
+  "apk": "pocket-0.0.8.apk",
+  "notes": "启动直达课表；重绘课表、导航与工作台，加入切页和选中动效。",
+  "size": 3658660,
+  "sha256": "b1bd9b85248a90fbb54baa78c319b0a68a5f410b9ef2d7034b6077566d0d19bb"
 }

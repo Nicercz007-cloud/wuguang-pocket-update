@@ -1,8 +1,8 @@
 {
-  "versionCode": 9,
-  "versionName": "0.0.1",
-  "apk": "pocket-0.0.1-r9.apk",
-  "notes": "全新双列工作台、底部工具搜索与简洁课表首页。显示版本重设为 0.0.1，内部版本 9。",
-  "size": 3662756,
-  "sha256": "8817d84d058414bb908ba414b3614f48060f6ec9532749ae2ee34ead0779f61a"
+  "versionCode": 10,
+  "versionName": "0.0.2",
+  "apk": "pocket-0.0.2-r10.apk",
+  "notes": "紧凑课表、恢复我的、独立设置、跨栏目功能搜索、实用工具抽屉和 dsh-bot 主机入口。",
+  "size": 3679140,
+  "sha256": "82780c8e2eadc97c6ea9236c1a825ecfdd1b0550cf189bc0baf63184c4b99d39"
 }

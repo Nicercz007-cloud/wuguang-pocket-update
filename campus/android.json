@@ -1,8 +1,8 @@
 {
-  "versionCode": 5,
-  "versionName": "v0.0.5",
-  "apk": "pocket-0.0.5.apk",
-  "notes": "新增本地网站收藏；更新目录、状态页和课表的视觉层次与按压反馈。",
-  "size": 3625829,
-  "sha256": "d304beddd832356c8b6cd7d0e6a3d744418552fa7fcd0394b1a4804c7cde7c9f"
+  "versionCode": 6,
+  "versionName": "v0.0.6",
+  "apk": "pocket-0.0.6.apk",
+  "notes": "新增分类记账、侧栏导航、设置与壁纸、正文编辑与格式导出、在线翻译、拍照扫描。",
+  "size": 3646372,
+  "sha256": "de1f189f29821c6f7507aa6d6684e3f06d4ff3cda7ca5a665b15cc6b8d776e7b"
 }

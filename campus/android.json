@@ -1,8 +1,8 @@
 {
-  "versionCode": 11,
-  "versionName": "0.0.3",
-  "apk": "pocket-0.0.3-r11.apk",
-  "notes": "恢复原生活栏目，修复搜索遮挡。工具抽屉新增图标和原生 AI 会话，支持 DeepSeek 模型 API 或兼容 ds-bot 的 DSH 主机。",
-  "size": 3687332,
-  "sha256": "635544ab50b818b7fe10b5f92eaf73a7ca8ad9310bfa375a058258d182e371ce"
+  "versionCode": 12,
+  "versionName": "0.0.4",
+  "apk": "pocket-0.0.4-r12.apk",
+  "notes": "文稿新增查找替换、标题大纲与 Markdown 导出；多页扫描可排序、合并 PDF。DSH 助手支持 Bot 和群聊、历史翻页、前台同步与会话导出，DeepSeek API 支持流式回复和停止。",
+  "size": 3699620,
+  "sha256": "0a778e8dbc39be09e001e50c73feb58ace31f9ced7272c5cb3fe8f1dd2f49280"
 }

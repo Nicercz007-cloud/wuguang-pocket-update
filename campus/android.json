@@ -1,8 +1,8 @@
 {
-  "versionCode": 6,
-  "versionName": "v0.0.6",
-  "apk": "pocket-0.0.6.apk",
-  "notes": "新增分类记账、侧栏导航、设置与壁纸、正文编辑与格式导出、在线翻译、拍照扫描。",
-  "size": 3646372,
-  "sha256": "de1f189f29821c6f7507aa6d6684e3f06d4ff3cda7ca5a665b15cc6b8d776e7b"
+  "versionCode": 7,
+  "versionName": "v0.0.7",
+  "apk": "pocket-0.0.7.apk",
+  "notes": "修复相册壁纸并增加即时预览；侧栏可拖动，重排月度账本与文档扫描工作台。",
+  "size": 3654564,
+  "sha256": "6097206885808145683806e3c4a945c6064397c34fd6005c809916e54567d0ae"
 }

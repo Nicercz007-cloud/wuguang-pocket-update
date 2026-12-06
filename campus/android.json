@@ -1,8 +1,8 @@
 {
-  "versionCode": 10,
-  "versionName": "0.0.2",
-  "apk": "pocket-0.0.2-r10.apk",
-  "notes": "紧凑课表、恢复我的、独立设置、跨栏目功能搜索、实用工具抽屉和 dsh-bot 主机入口。",
-  "size": 3679140,
-  "sha256": "82780c8e2eadc97c6ea9236c1a825ecfdd1b0550cf189bc0baf63184c4b99d39"
+  "versionCode": 11,
+  "versionName": "0.0.3",
+  "apk": "pocket-0.0.3-r11.apk",
+  "notes": "恢复原生活栏目，修复搜索遮挡。工具抽屉新增图标和原生 AI 会话，支持 DeepSeek 模型 API 或兼容 ds-bot 的 DSH 主机。",
+  "size": 3687332,
+  "sha256": "635544ab50b818b7fe10b5f92eaf73a7ca8ad9310bfa375a058258d182e371ce"
 }

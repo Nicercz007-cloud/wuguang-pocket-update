@@ -1,8 +1,8 @@
 {
-  "versionCode": 16,
-  "versionName": "0.0.8",
-  "apk": "pocket-0.0.8-r16.apk",
-  "notes": "小光换新形象，可查下一节课、空闲节次、剩余预算和专注时长。状态页移除简报。新增本周、本月、累计及强制专注统计。强制专注使用安卓屏幕固定，保留学习通和 DeepSeek 网页入口。",
-  "size": 3797924,
-  "sha256": "4350e825f2b67e4473c0d116af154fa41cb4df6a777a44810a4e121d572d9cc0"
+  "versionCode": 17,
+  "versionName": "0.0.9",
+  "apk": "pocket-0.0.9-r17.apk",
+  "notes": "强制专注新增中南大学畅课和雨课堂，支持雨课堂通用版与中南大学研究生平台切换。保留学习通、DeepSeek，优化小屏布局。",
+  "size": 3802020,
+  "sha256": "88b154e33068cc89b3ef9bf1dacdb9fbbf071b0f18b22553aac9443c541986df"
 }
